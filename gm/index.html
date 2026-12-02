@@ -217,6 +217,7 @@ a.wl:hover{color:#fff}
 .hub-tabs a[aria-current="page"]{color:var(--amber);background:var(--panel);border-color:var(--rule);box-shadow:inset 0 2px var(--amber)}
 .hub-tabs .n{color:var(--faint);margin-left:4px}
 .hub-panel>h3:first-child{margin-top:4px}
+.s2-part{border-top:1px solid var(--rule);margin-top:18px;padding-top:6px}
 ol.run{padding-left:20px}ol.run li{margin-bottom:6px}
 .gig-tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 14px}
 #gq{flex:1 1 240px;min-width:0;background:var(--panel);border:1px solid var(--rule-2);padding:9px 12px;font:400 16px var(--f-data)}
@@ -307,7 +308,7 @@ pre.paste{overflow-x:auto;background:#070918;border:1px solid var(--rule);paddin
 <div id="app" hidden>
 <div class="bar"><div class="bar-in">
  <span class="brand">GM · DRIFT</span>
- <nav aria-label="Sections"><a href="#tonight">Tonight</a><a href="#session1">Last time</a><a href="#wiki">Wiki</a><a href="#truths">Truths</a><a href="#cast">Cast</a><a href="#rules">Rules</a><a href="#ships">Ship combat</a><a href="#flight">Flight</a><a href="#library">Library</a><a href="console.html">Console ↗</a></nav>
+ <nav aria-label="Sections"><a href="#tonight">Tonight</a><a href="#session2">Last time</a><a href="#wiki">Wiki</a><a href="#truths">Truths</a><a href="#cast">Cast</a><a href="#rules">Rules</a><a href="#ships">Ship combat</a><a href="#flight">Flight</a><a href="#library">Library</a><a href="console.html">Console ↗</a></nav>
  <button class="btn" id="lockBtn" type="button">Lock</button>
 </div></div>
 
@@ -320,13 +321,13 @@ pre.paste{overflow-x:auto;background:#070918;border:1px solid var(--rule);paddin
 
 <!-- ============================ TONIGHT ============================ -->
 <section id="tonight">
- <h2><span class="k">S2</span>Session 2, Free Harbor Tamsin <span class="tag draft">Plan</span></h2>
- <p>Wrap up New Bombswick, ride the ferry past the Lantern, dock at Tamsin without CAR-B, and choose what to do with the core. Then the city, <a href="../ledgerline/" target="_blank" rel="noopener">Ledgerline</a>, and the pinned gig: steal a Cardinal's reliquary from a casino in orbit.</p>
- <p class="dim">Built from your session 2 notes. Lines marked <b>Canon</b> or "your notes" are yours; everything else is a <em>suggestion</em>. Use the tabs: each gig has its own page (<code>#tonight/LL-2271</code>), the Money tab adds up whatever you mark at the table, and the <a href="../handouts/tamsin-costs.html" target="_blank" rel="noopener">cost sheet</a> is ready to screenshot for the players.</p>
+ <h2><span class="k">S3</span>Session 3, the heist at the Orbital Obituary <span class="tag draft">Plan</span></h2>
+ <p>One night, one casino on a tether, four relics in a Cardinal's penthouse, and a buyer who wants them badly. The crew works up through the tiers (casino floor, hotel, penthouse), beats the reliquary's trap, and gets out with or without the alarm ringing.</p>
+ <p class="dim">Built from your session 3 notes. Lines marked <b>Canon</b> or "your notes" are yours; everything else is a <em>suggestion</em>. Session 2's plan is under <a href="#session2">Last time</a>. Its recap isn't in yet, so anything that depends on how session 2 went is in <a href="#tonight/overview">Overview → Coming in from session 2</a>.</p>
 
  <div class="hub" id="hub">
-  <nav class="hub-tabs" id="hubTabs" aria-label="Session 2">
-   <a href="#tonight/overview" data-tab="overview" aria-current="page">Overview</a><a href="#tonight/journey" data-tab="journey">Journey</a><a href="#tonight/arrival" data-tab="arrival">Arrival</a><a href="#tonight/core" data-tab="core">The core</a><a href="#tonight/city" data-tab="city">The city</a><a href="#tonight/gigs" data-tab="gigs">Gigs <span class="n" id="gigN"></span></a><a href="#tonight/people" data-tab="people">People</a><a href="#tonight/money" data-tab="money">Money <span class="n" id="moneyN"></span></a><a href="#tonight/threads" data-tab="threads">Threads</a>
+  <nav class="hub-tabs" id="hubTabs" aria-label="Session 3">
+   <a href="#tonight/overview" data-tab="overview" aria-current="page">Overview</a><a href="#tonight/job" data-tab="job">The job</a><a href="#tonight/floor" data-tab="floor">Casino floor</a><a href="#tonight/hotel" data-tab="hotel">Hotel</a><a href="#tonight/penthouse" data-tab="penthouse">Penthouse</a><a href="#tonight/escape" data-tab="escape">Escape</a><a href="#tonight/alarm" data-tab="alarm">Alarm</a><a href="#tonight/people" data-tab="people">People</a><a href="#tonight/city" data-tab="city">The city</a><a href="#tonight/gigs" data-tab="gigs">Gigs <span class="n" id="gigN"></span></a><a href="#tonight/money" data-tab="money">Money <span class="n" id="moneyN"></span></a><a href="#tonight/threads" data-tab="threads">Threads</a>
   </nav>
 
   <!-- ---------------- OVERVIEW ---------------- -->
@@ -335,153 +336,407 @@ pre.paste{overflow-x:auto;background:#070918;border:1px solid var(--rule);paddin
     <div class="panel">
      <h4>The night at a glance · about 4 hours</h4>
      <ol class="run">
-      <li><b>Wrap up New Bombswick</b> · 15–20 min, skip the last two days · <a href="#tonight/journey">Journey</a></li>
-      <li><b>Transit:</b> the Lantern pass, then the Due Diligence's hail · 15 min</li>
-      <li><b>Docking</b> at Low Dock and the datapad check-in · 10 min · <a href="#tonight/arrival">Arrival</a></li>
-      <li><b>Freedom to choose:</b> Marra's ping, the meeting, the core · 20–30 min · <a href="#tonight/core">The core</a></li>
-      <li><b>The city and Ledgerline</b>: a walk, the ads, the app · 10–15 min · <a href="#tonight/city">The city</a></li>
-      <li><b>Gigs:</b> one or two small ones, or straight to the heist · about 2 hours · <a href="#tonight/gigs">Gigs</a></li>
-      <li><b>End</b> mid-heist, on the locker, or with a hull they can afford · <a href="#tonight/threads">Threads</a></li>
+      <li><b>The brief and the plan</b>: Sallow's terms, casing, picking a way in · 20–30 min · <a href="#tonight/job">The job</a></li>
+      <li><b>Casino floor</b>: social infiltration, the floor manager · 45–60 min · <a href="#tonight/floor">Casino floor</a></li>
+      <li><b>Hotel</b>: badges, security, the way up · 30–40 min · <a href="#tonight/hotel">Hotel</a></li>
+      <li><b>Penthouse</b>: two Monastic Guards and a trapped reliquary · 30–45 min · <a href="#tonight/penthouse">Penthouse</a></li>
+      <li><b>Escape</b>, quiet or loud · 20–30 min · <a href="#tonight/escape">Escape</a> · <a href="#tonight/alarm">Alarm</a></li>
+      <li><b>The handoff</b> to Sallow, or a cliffhanger · <a href="#tonight/threads">Threads</a></li>
      </ol>
     </div>
     <div class="panel">
-     <h4>Where they stand when they dock</h4>
+     <h4>Your notes, in short <span class="tag canon">Canon</span></h4>
      <ul>
-      <li><b>Money:</b> none on Ledgerline (they don't have it yet), and whatever they carried off Saint Vey. Put any cash in <code>profile.extra</code>.</li>
-      <li><b>They have:</b> the <a href="#wiki/nav-core">nav core</a> (never networked), <a href="#wiki/platinum-shard">Vargas's relic</a>, <a href="#wiki/datapad">Vargas's datapad</a>.</li>
-      <li><b>They owe:</b> <a href="#wiki/marra-tesk">Marra</a> 600 cr. V'an owes his "sister" 800 cr.</li>
-      <li><b>Not with them:</b> <a href="#wiki/car-b">CAR-B</a>. He stayed on Saint Vey.</li>
-      <li><b>Came with them:</b> <a href="#wiki/amelda">Amelda</a>'s 30 crates of <a href="#wiki/tracking-gems">tracking gems</a>, now in <a href="#wiki/warehouse-6">Warehouse 6</a>.</li>
+      <li><a href="#wiki/pompelius-rex">Cardinal Pompelius Rex</a> holds four relics, and the buyer, <a href="#wiki/mr-sallow">Sallow</a>, wants them desperately.</li>
+      <li>Under the weak dominion of <a href="#wiki/tenth-pontifex">Pontifex X</a>, the <a href="#wiki/cardinals">College of Cardinals</a> is semi-anarchic, and many Cardinals have grown greedy and slothful. Rex has a fondness for carnality and gambling, and he's on an <b>unrecorded trip</b> to the <a href="#wiki/orbital-obituary">Orbital Obituary Casino</a>.</li>
+      <li>The relics are in his <b>reliquary</b>, in the <b>penthouse suite</b>. The casino has many tiers with many layers of security.</li>
+      <li><b>Casino floor:</b> social infiltration. Threat: the <a href="#wiki/ignatius-marrow">floor manager</a>, who knows his staff and the notable gamblers. <b>Hotel:</b> get to the penthouse; threat: security. <b>Penthouse:</b> <a href="#wiki/rex-monks">two Monastic Guards</a>, to be taken out without raising the alarm.</li>
+      <li><b>The reliquary is trapped.</b> Religion DC 16 to identify it, Sleight of Hand DC 19 to disarm it. Moving the relics or the reliquary sets off the alarm.</li>
+      <li>If <a href="#wiki/van">V'an</a> touches a relic, he sees the Eye and hears the word "Pontifex."</li>
      </ul>
     </div>
    </div>
 
-   <h3>Clocks</h3>
-   <p class="dim">What happens whether they act or not. Day 1 is the day the ferry docks.</p>
+   <h3>Three tracks</h3>
+   <p class="dim">One sheet of paper is enough: Heat, the Rex clock, and (once it rings) the Alarm. All three are <em>suggestions</em>.</p>
    <div class="tbl"><table>
-    <tr><th>When</th><th>What happens</th><th>Changes if</th></tr>
-    <tr><td class="n">Day 1</td><td>The datapad checks in with the port registry. <b>Within the hour</b>, Marra pings them. That evening <a href="#wiki/mr-sallow">Sallow</a> knows, the <a href="#wiki/corwin-hask">Sable team</a> knows, and so does whoever reads the registry for <a href="#wiki/shadow-proprietor">the shadow proprietor</a>.</td><td>They keep the pad off. The port fines them 50 cr for an unregistered arrival on day 2, and the check-in happens anyway.</td></tr>
-    <tr><td class="n">When they install Ledgerline</td><td>Eleven minutes later, <a href="#tonight/LL-2271">LL-2271</a> appears, pinned and "matched to your profile." It expires 47 hours later.</td><td>—</td></tr>
-    <tr><td class="n">Day 2</td><td><a href="#wiki/corwin-hask">Hask's Sable team</a> takes the Lamplighter's back room and starts showing Vargas's picture.</td><td>—</td></tr>
-    <tr><td class="n">Day 2, midnight</td><td><a href="#wiki/teo-aranha">Teo</a>'s container ships out on a Caddis outbound, and with him the best way to case the heist.</td><td>They free him first (<a href="#tonight/LL-2214">LL-2214</a>).</td></tr>
-    <tr><td class="n">Day 3</td><td><b>Council week opens.</b> The impound auction (the <a href="#wiki/net-settlement">Net Settlement</a> among the lots). Sallow's offer for the core lapses at sundown.</td><td>They've sold the core already, or Marra stalls him for them.</td></tr>
-    <tr><td class="n">Day 3, 20:00</td><td><b>The Requiem Table sits</b> at the <a href="#wiki/orbital-obituary">Orbital Obituary</a>. <a href="#wiki/pompelius-rex">Cardinal Rex</a> plays until he's lost (the Rex clock). This is the heist window.</td><td>—</td></tr>
-    <tr><td class="n">Day 5</td><td>Rex's yacht leaves Tamsin, with or without his relics.</td><td>The relics are gone. Then he stays, and posts a recovery gig.</td></tr>
+    <tr><th>Track</th><th>How it moves</th><th>What it does</th></tr>
+    <tr><td><b>Heat</b> 0–5</td><td>+1 for a failed check, +2 for failing by 5 or more, +1 for anything a guest would gossip about (a scuffle, a big win, a veil slipping). −1 once per tier for a good distraction.</td><td><b>1</b> a croupier looks twice. <b>2</b> the floor manager comes over himself. <b>3</b> badge checks at every hotel lift lobby, and a second patrol. <b>4</b> the floor manager calls the penthouse: the Monastic Guards can't be surprised. <b>5</b> the <a href="#tonight/alarm">alarm</a>.</td></tr>
+    <tr><td><b>Rex clock</b> 0–4</td><td>Starts at 0 when they arrive. Every in-game hour, roll a d6: 1–2 he's losing badly (+2), 3–6 (+1). A PC at his table can hold it (Deception, Persuasion or a gaming set, DC 14).</td><td><b>2</b> he calls for "company" to be sent up later (a way into the penthouse). <b>3</b> he sends a runner up for more chips, and a guard comes down to fetch his marker. <b>4</b> he goes up to the penthouse himself, with company, and takes 15 minutes to get there.</td></tr>
+    <tr><td><b>Alarm</b></td><td>Heat 5, the reliquary or a relic moved without disarming the trap, or a Monastic Guard getting his hand to his bead.</td><td>The bells toll and the station locks down in stages. See <a href="#tonight/alarm">Alarm</a>.</td></tr>
    </table></div>
 
    <div class="grid">
     <div class="panel">
-     <h4>Good first gigs</h4>
-     <p>Premium unlocks at ★ 4.5 after three rated gigs. The fastest five stars are <a href="#tonight/LL-2265">the lost cat</a> (80 cr), <a href="#tonight/LL-2241">the witness job</a> (150) and <a href="#tonight/LL-2236">the implant trial</a> (1,200, and a scam that eats Rusty). For a fight, try <a href="#tonight/LL-2223">the eels</a> or <a href="#tonight/LL-2258">the ore carts</a>. To case the heist, free <a href="#tonight/LL-2214">Teo</a>. With a ship, look at <a href="#tonight/LL-2281">the medicine run</a> and <a href="#tonight/LL-2272">the skim</a>.</p>
+     <h4>Coming in from session 2</h4>
+     <p class="dim">No recap yet. Use whichever of these happened.</p>
+     <ul>
+      <li><b>They freed <a href="#wiki/teo-aranha">Teo</a></b> (<a href="#tonight/LL-2214">LL-2214</a>): he carried the case up, so he knows the hotel's service lift and the laundry's schedule. Advantage on the first check of the laundry route.</li>
+      <li><b>They asked too loudly about Teo:</b> start at Heat 1.</li>
+      <li><b>They sold the <a href="#wiki/nav-core">core</a>:</b> they can afford the high rollers' 1,000 cr buy-in, a tailor, and bribes.</li>
+      <li><b>They already cased the Obituary:</b> skip the casing scene and go straight to the plan.</li>
+      <li><b>They met <a href="#wiki/vesper-lyle">Vesper Lyle</a> or <a href="#wiki/rook-ebbe">Rook Ebbe</a>:</b> each is a lever on the floor (see <a href="#tonight/floor">Casino floor</a>).</li>
+     </ul>
+    </div>
+    <div class="panel">
+     <h4>Changed from the session 2 plan</h4>
+     <ul>
+      <li><b>The buyer is Sallow</b> (your notes). That settles the "who posted LL-2271" choice; the three old options are now ideas for <em>why</em> he wants the relics (<a href="#tonight/job">The job</a>).</li>
+      <li><b>The trip is unrecorded</b> (your notes), so Rex isn't the Church's observer. <em>Suggestion:</em> that's why he brought two monks and no Lictors. <a href="#wiki/severa-dunmore">Dunmore</a> and <a href="#wiki/deacon-quill">Deacon Quill</a> aren't in your plan; leave them out, or keep Quill aboard the yacht.</li>
+      <li><b>The trap</b> (Religion 16, Sleight of Hand 19) replaces the hymn-lock and the glass bell.</li>
+      <li><b>Tiers:</b> casino floor, hotel, penthouse. The old deck names still work: the Narthex and the Gaming Nave are the floor, the Mausoleum Deck is the hotel, and the penthouse (the <a href="#wiki/catafalque">Catafalque</a>) sits on top.</li>
+     </ul>
     </div>
     <div class="panel">
      <h4>Before the players arrive</h4>
      <ul class="todo">
-      <li>Screenshot the <a href="../handouts/tamsin-costs.html" target="_blank" rel="noopener">cost sheet</a> (living costs, V'an's standing order, hulls for sale) and send it when they dock.</li>
-      <li>Have the <a href="../ledgerline/" target="_blank" rel="noopener">Ledgerline</a> link ready, but don't send it until they install the app.</li>
-      <li><b>Owlbear</b> (<a href="#library">Library</a>): Space station set (the Obituary's decks), Final Journey Cantina (the gaming nave, and the Lamplighter), Airlock 4 (the hull walk), Secret lab (Rex's suite, and the Assay clinic), Metro station (Low Dock).</li>
-      <li><b>SRD stat blocks:</b> Noble (Rex, Vesper Lyle), Veteran (Dunmore), Guard (Lictors), Priest (Deacon Quill), Thug (Undertakers), Spy (Marra, Sallow), Commoner.</li>
+      <li>A Heat track, the Rex clock and a 6-box Lockdown clock on an index card, or in the <a href="console.html#clocks">Console</a>.</li>
+      <li><b>Owlbear</b> (<a href="#library">Library</a>): Final Journey Cantina for the casino floor, Space station set for the hotel floors and the laundry, Secret lab for the penthouse, Airlock 4 for the hull.</li>
+      <li><b>Stat blocks:</b> the Monastic Guard (<a href="#tonight/penthouse">Penthouse</a>), Spy (the floor manager), Thug (Undertakers), Noble (Rex, Vesper), Veteran (Sexton Garrow).</li>
+      <li>The read-aloud for V'an's vision (<a href="#tonight/penthouse">Penthouse</a>), ready to go.</li>
      </ul>
     </div>
    </div>
   </div>
 
-  <!-- ---------------- JOURNEY ---------------- -->
-  <div class="hub-panel" data-tab="journey" hidden>
-   <div class="beat" style="--c:var(--ok)">
-    <div class="beat-h"><h3>1 · Wrapping up New Bombswick</h3><span class="t">15–20 min · skip the last two days</span></div>
-    <p>Two galactic standard weeks between the deal and the ferry. Montage most of it. Ask each player for one thing they did, then run one or two short scenes and cut to the pad.</p>
+  <!-- ---------------- THE JOB ---------------- -->
+  <div class="hub-panel" data-tab="job" hidden>
+   <div class="beat" style="--c:var(--lil)">
+    <div class="beat-h"><h3>The mark</h3><span class="t">your notes</span></div>
+    <p>Under the weak dominion of <a href="#wiki/tenth-pontifex">Pontifex X</a>, the College of Cardinals has gone semi-anarchic, and many of its Cardinals have grown greedy and slothful. <a href="#wiki/pompelius-rex">Pompelius Rex</a> is one of them: fond of carnality and gambling, and at the Orbital Obituary on a trip that appears in no record. His four relics travel with him, in a reliquary in his penthouse suite.</p>
     <ul>
-     <li><b>The loading job.</b> Thirty crates, invisible gems, one long night on the <a href="#wiki/hcafp">HCAFP</a> floor with <a href="#wiki/amelda">Amelda</a> counting. A good place for a nervous moment: a Med-Prol patrol walks through mid-load.</li>
-     <li><b>Loose ends.</b> Anything they still want from <a href="#wiki/sally-smacker">Sally</a> (she's read the blackbox) or <a href="#wiki/popsocopolis">Father Pops</a> (who knows where Anselm went, and won't say).</li>
-     <li><b>Rumor of the orb.</b> One more sighting of <a href="#wiki/florb">Florb</a>, high up, at dusk. Nobody can reach it.</li>
-     <li><b>CAR-B stays (your notes).</b> At the pad he doesn't board. Let the table decide why, or offer one: he won't leave the saloon unsold, he won't fly on a Halvorsen ferry with a Halvorsen serial, or "Call me when you've got a hull, patients." He presses a bag of glams on them for the road.</li>
-     <li><b>Skip the last two days.</b> Cut from the farewell to the ferry's ramp closing.</li>
+     <li class="secret"><em>Suggestion:</em> because the trip is unrecorded, <b>Rex can't report the theft</b>. Calling the Inquisition means explaining where he was and why the relics were with him. That shapes everything after the alarm (<a href="#tonight/alarm">Alarm</a>) and after the job (<a href="#tonight/threads">Threads</a>).</li>
+     <li class="secret"><em>Suggestion:</em> the monks are <a href="#wiki/reliquarians">Reliquarians</a>, lent to guard the relics, not the man. They answer to the Pontifex, and they don't like Rex.</li>
     </ul>
    </div>
-   <div class="beat" style="--c:var(--lan)">
-    <div class="beat-h"><h3>2 · The Lantern pass</h3><span class="t">10 min · days 5 to 7 aboard</span></div>
-    <p>Saint Vey to Tamsin is 27 parsecs, about 11 days on the <a href="#wiki/prudent-margin">Prudent Margin</a>. The straight line passes <b>under 2 parsecs from the Lantern</b> (closest on day 6, about 1.7 pc), the closest the PCs have ever been to it.</p>
-    <p class="read">On the sixth night the ferry's lights dim by themselves, just for a moment, and every screen aboard flickers. Through the observation port, off to one side, there's a light that isn't a star. It's too steady for a star, and it's the colour of a candle seen through a closed eyelid.</p>
+
+   <div class="beat" style="--c:var(--teal)">
+    <div class="beat-h"><h3>The buyer: Sallow</h3><span class="t">your notes: he wants them desperately</span></div>
+    <p><a href="#wiki/mr-sallow">Sallow</a> is the client behind <a href="#tonight/LL-2271">LL-2271</a>. The listing still reads "Verified client (identity withheld)": 8,000 cr, plus 2,000 if all four arrive in their case, unopened.</p>
+    <p class="read">Sallow is waiting at a noodle stall that isn't Marra's, in the same grey coat, with a bowl he hasn't touched. "I'll be brief, because I'm told you're busy. A man upstairs has four things that should never have left Seraphis. I'd like them. I'd like them tonight, before he loses them to the house. Don't open the case. I can't stress that enough. Don't open the case."</p>
     <ul>
-     <li><b>Interference (your notes).</b> Comms crackle, the datapad's clock skips, and the ferry's nav keeps correcting a drift nobody can find.</li>
-     <li class="secret"><b>V'an's artifact pulls (your notes)</b>, beckoning him almost imperceptibly towards the Lantern. Don't explain it. Ask V'an's player which way he turns in his sleep, and which window he keeps finding himself at.</li>
-     <li class="secret"><b>The shard stops singing (your notes)</b>, for the whole pass. For the first time since the Grave, V'an hears nothing from it.</li>
+     <li><b>Desperate</b> (your notes): he'll raise the pay to 10,000 + 2,000 if pushed (Persuasion DC 13), front 500 cr for costumes and chips, and tell them about the trap if they ask the right question: "It's warded. I'm told it's warded."</li>
+     <li><b>How he found them</b> (<em>suggestion</em>): <a href="#wiki/marra-tesk">Marra</a> told him the datapad checked in. He posted the gig eleven minutes after they installed Ledgerline.</li>
+    </ul>
+    <h4>Why he wants them so badly <span class="tag draft">Open</span></h4>
+    <p class="dim">Pick one, or keep it unanswered for a while. All are <em>suggestions</em>.</p>
+    <ul>
+     <li class="secret"><b>Proof.</b> Relics are the Eye's hardware. Sallow needs one to put beside the <a href="#wiki/nav-core">core</a>'s charts and show the Eye is a machine that steered the <a href="#wiki/ash-war">Ash War</a>. He's afraid that whatever silenced <a href="#wiki/kestrel">Kestrel</a> will silence him first.</li>
+     <li class="secret"><b>An errand for something else.</b> Sallow thinks he works for <a href="#wiki/assay-institute">Assay</a>. The money actually comes from <a href="#wiki/shadow-proprietor">the shadow proprietor</a> (<a href="#wiki/van-artifact">V'an's artifact</a>), and what it wants is for V'an to touch a relic. "Don't open the case" was its idea, because forbidding it is the surest way to make it happen.</li>
+     <li class="secret"><b>A buyer behind the buyer.</b> A rival Cardinal wants Rex disgraced before the next conclave, and is paying Assay through three shells to arrange it.</li>
     </ul>
    </div>
+
+   <div class="beat">
+    <div class="beat-h"><h3>Casing it</h3><span class="t">10–20 min · pick two or three</span></div>
+    <ul>
+     <li><b>Ride the tether as tourists</b> (20 cr a head, weapons checked): the public deck plan shows the floor, the hotel floors and a penthouse marked PRIVATE.</li>
+     <li><b>A croupier</b> (Persuasion DC 12, or 50 cr): Rex plays in the high rollers' room under the glass dome, and he's never left before the fourth hand of the night. Everyone going into the dome is scanned for relics.</li>
+     <li><b>A hotel housekeeper</b> on her break (Insight DC 12 to see she hates the floor manager): staff badges come in two colours, black for the floor, silver for the hotel. "Nobody gets into the penthouse lift without a gold sigil, and there are four of those."</li>
+     <li><b>Teo</b> (if freed): the case went up the hotel's service lift at 03:00, through the laundry. Two monks never let go of it, and never said a word.</li>
+     <li><b>The laundry dock</b> at the Spindle crown: linen goes up the tether in sealed carts at 18:00 and comes down at 02:00.</li>
+     <li><b>The floor manager himself</b>, from across the room: he greets every regular by name, and he's never wrong.</li>
+    </ul>
+   </div>
+
+   <div class="beat" style="--c:var(--amber)">
+    <div class="beat-h"><h3>The plan</h3><span class="t">10 min at the table</span></div>
+    <p>Let them argue, and say yes to anything clever. There are three ways up from the floor (your notes), and they can mix them:</p>
+    <div class="tbl"><table>
+     <tr><th>Route</th><th>How</th><th>Watch for</th></tr>
+     <tr><td><b>As workers</b></td><td>Uniforms, a cover story and a staff badge get them around the floor. They'll need silver hotel badges to go higher.</td><td>The floor manager knows every one of his staff.</td></tr>
+     <tr><td><b>As high rollers</b></td><td>Talk or buy their way into the dome. High rollers are comped hotel rooms, and Rex plays there.</td><td>The floor manager knows every notable gambler. The relic scan at the dome door.</td></tr>
+     <tr><td><b>Through the laundry</b></td><td>Sneak in at the service level and ride a linen cart up the service lift to the hotel floors.</td><td>Hotel security, and having no badge once they're up there.</td></tr>
+    </table></div>
+   </div>
+  </div>
+
+  <!-- ---------------- CASINO FLOOR ---------------- -->
+  <div class="hub-panel" data-tab="floor" hidden>
+   <div class="beat" style="--c:var(--lil)">
+    <div class="beat-h"><h3>Base tier: the casino floor</h3><span class="t">45–60 min · social infiltration</span></div>
+    <p class="read">The lift doors open on the Narthex: black marble, white lilies, and a row of mutes in mourning veils waiting to take your coats and your weapons. Past them the Gaming Nave opens up like a cathedral, because it was one. Tables stand where the biers stood, under stained-glass saints nobody prays to any more. Dice rattle in silver chalices. An organ plays something slow, and over all of it, at the far end of the nave, a dome of glass holds the whole of space, and under it a single table where nobody looks up.</p>
+    <ul>
+     <li><b>The Narthex:</b> the lift lobby, the coat check and the weapons scan (Sleight of Hand DC 15 to get a weapon past it; Rusty's armor passes as a "mobility frame" with Deception DC 13).</li>
+     <li><b>The Gaming Nave:</b> the ordinary tables, the bar, the mutes, the floor manager.</li>
+     <li><b>The dome:</b> the high rollers' tier, up a short flight of marble steps behind a velvet rope. Rex plays here.</li>
+     <li><b>Below the floor:</b> the Columbarium service ring, with the staff locker room, the laundry and the security office.</li>
+    </ul>
+   </div>
+
    <div class="beat" style="--c:var(--haz)">
-    <div class="beat-h"><h3>3 · The hail</h3><span class="t">5–10 min · day 7, just past halfway</span></div>
-    <p>Midway through the journey, the <a href="#wiki/due-diligence">Due Diligence</a> hails the Prudent Margin and asks for a passenger list.</p>
-    <p class="read">A shape slides out of the dark alongside you: long, grey, unlit except for the running lights along its spine. The ferry's speakers crackle. "Prudent Margin, this is Sable cruiser Due Diligence. Transmit your passenger manifest. Hold your course." On the bridge, the captain sighs, wipes his hands on his trousers, and reaches for the comm.</p>
+    <div class="beat-h"><h3>The threat: the floor manager</h3><span class="t">your notes</span></div>
+    <p><a href="#wiki/ignatius-marrow">Ignatius Marrow</a> <em>(name: suggestion)</em> knows his staff and the notable gamblers. That's the whole problem.</p>
     <ul>
-     <li><b>As the captain responds, the shard begins to sing (your notes)</b>, loud and sudden after days of silence, as if it had been holding its breath.</li>
-     <li><b>The Due Diligence moves on (your notes).</b> No boarding and no reply. Its running lights fall behind, and it's gone.</li>
-     <li class="secret"><em>Suggestion:</em> <a href="#wiki/okafor">Okafor</a> read the manifest, and her sensors logged "relic emission, brief, not pursued." She heard it and chose to let them go. She'll remember the names.</li>
-     <li>If the players want to act: the crew's names are on the manifest only as "passengers (2), Saint Vey." Amelda booked them. There's nothing to do but listen.</li>
+     <li><b>Staff he doesn't know:</b> when he sees a "worker" up close, he asks. A cover story (a Council week temp from the agency, a transfer from the Spindle) needs Deception DC 16; a forged temp chit gives advantage. Fail: +2 Heat, and he walks them to the staff office "to sort out the paperwork."</li>
+     <li><b>Gamblers he doesn't know:</b> claiming to be a newcomer is easy (Deception or Persuasion DC 13). Claiming to be someone notable is DC 18, because he knows who's notable.</li>
+     <li><b>He patrols.</b> Every scene on the floor, roll a d6: on a 1 he passes within earshot. At Heat 2 he comes over on purpose.</li>
+     <li><b>Distract him:</b> a drunk, a big win, a fight at a far table or a complaint from a regular buys 10 minutes (Heat −1, once).</li>
+     <li class="secret"><em>Suggestion:</em> he skims from the high rollers' comps, and he's terrified of <a href="#wiki/vesper-lyle">Vesper Lyle</a>. Insight DC 15 spots it. That's a lever: a PC who knows can make him look away once.</li>
+    </ul>
+   </div>
+
+   <div class="beat" style="--c:var(--teal)">
+    <div class="beat-h"><h3>Route 1 · Dressed as workers</h3><span class="t">your notes: eventually they need badges for the hotel</span></div>
+    <ul>
+     <li><b>Uniforms:</b> a croupier's black, a waiter's white gloves, or a mute's veil (veils hide faces, which is the point). Steal them from the staff lockers below the floor (Stealth DC 13), rent them from a Spindle tailor who asks no questions (30 cr), or answer the temp call at the staff entrance (Persuasion DC 12).</li>
+     <li><b>Black floor badges</b> come with a temp hire, and open the floor and the Columbarium. They don't open the hotel.</li>
+     <li><b>Silver hotel badges:</b> lift one from a housekeeper (Sleight of Hand DC 14), take one from the locker room at shift change, 22:00 (Investigation DC 13), copy one with tinker's tools (DC 15, 10 minutes with a real badge), or get promoted for the night by charming the housekeeping supervisor (Persuasion DC 15).</li>
+     <li><b>Working the floor:</b> a mute or a waiter can go anywhere, including the dome, carrying drinks. Every scene in uniform, someone gives them an order. Doing the job well (Performance or Dexterity DC 11) keeps them invisible; fail and it's +1 Heat.</li>
+    </ul>
+   </div>
+
+   <div class="beat" style="--c:var(--amber)">
+    <div class="beat-h"><h3>Route 2 · Into the high rollers' tier</h3><span class="t">your notes: deceive their way up</span></div>
+    <ul>
+     <li><b>The rope:</b> a 1,000 cr buy-in, or a story good enough to skip it (Deception or Persuasion DC 15; a Spindle tailor's finery gives advantage). The floor manager's rules apply.</li>
+     <li><b>The relic scan</b> at the top of the steps (<em>suggestion</em>): "no miracles at the table." The <a href="#wiki/platinum-shard">shard</a> sets it off. Leave it with someone, or explain it (Deception DC 17: "a family devotional, it's broken").</li>
+     <li><b>Rex is here.</b> Loud, pink and losing. A PC at his table can hold the Rex clock, or speed it up. He's fond of company; a charming PC (Persuasion DC 15) gets invited up to the penthouse later, which is a way in through the front door.</li>
+     <li><b>Comps:</b> high rollers are comped a hotel room. Win big (below), or charm a host (DC 14), and they get a guest sigil to the hotel floors, but not the penthouse.</li>
+     <li><b>Rex's gold sigil</b> is on a chain at his belt. Lifting it at the table is Sleight of Hand DC 17. He notices it's gone when the Rex clock reaches 4.</li>
+     <li><b>Levers:</b> <a href="#wiki/rook-ebbe">Rook Ebbe</a> may be at the table, and can keep Rex playing for an hour. <a href="#wiki/vesper-lyle">Vesper Lyle</a> holds Rex's markers, and doesn't care what leaves a suite, only what happens at her tables.</li>
+    </ul>
+   </div>
+
+   <div class="grid">
+    <div class="panel">
+     <h4>The games <em>(suggestions)</em></h4>
+     <ul>
+      <li><b>Bones of the Saints</b> (dice from a chalice): bet, roll a gaming check or a flat d20. 15+ doubles the stake, 20 triples it.</li>
+      <li><b>Last Rites</b> (cards, the dome's game): Deception or Insight against the table, DC 14 for a hand. Three wins in a row is a big win: +1 Heat, a comp, and the floor manager's attention.</li>
+      <li><b>The Wheel of Ages</b>: pure luck. A d10; a 10 pays nine to one, and the whole nave cheers. A good distraction.</li>
+      <li><b>Cheating:</b> Sleight of Hand DC 16. Fail and two Undertakers walk them to the Narthex: Heat +2, and they're out of the building.</li>
+     </ul>
+    </div>
+    <div class="panel">
+     <h4>Who's on the floor</h4>
+     <ul>
+      <li>Croupiers in black and white gloves, mutes in veils, a bar.</li>
+      <li>Two <a href="#wiki/undertakers">Undertakers</a> per floor (Thugs with stun mauls), and more below in the security office.</li>
+      <li>Council week captains, Spindle money, a Choir busker who got in somehow, and one very lucky dockhand.</li>
+      <li><em>Optional:</em> <a href="#wiki/corwin-hask">Hask's Sable team</a>, here for Vargas's datapad, not the relics.</li>
+     </ul>
+    </div>
+   </div>
+
+   <div class="beat" style="--c:var(--ok)">
+    <div class="beat-h"><h3>Route 3 · Through the laundry</h3><span class="t">your notes: sneak to the hotel elevators</span></div>
+    <p class="read">Under the floor, the station stops pretending. The Columbarium is a ring of bare corridors behind the old ash niches, and the laundry is its hottest room: steam, the thump of pressers, and linen carts lined up like coffins at the door of the service lift. Somebody is singing over the noise, badly.</p>
+    <ul>
+     <li><b>Getting in:</b> from the staff corridor off the Nave, or from the laundry dock at the Spindle crown in a sealed cart at 18:00. Stealth, group check DC 13.</li>
+     <li><b>The laundry:</b> <a href="#wiki/mother-ossery">Mother Ossery</a> <em>(suggestion)</em> runs it, and she sees everything. She'll look away for 100 cr, or for a story about the floor manager she can repeat.</li>
+     <li><b>Up:</b> hide in a linen cart (Stealth DC 12) and a porter wheels it into the service lift. It stops on each hotel floor. The service lift doesn't go to the penthouse.</li>
+     <li><b>The catch:</b> they arrive on the hotel floors with no badges and no uniforms, unless they took some from the laundry (housekeeping whites are folded right there; Sleight of Hand DC 12).</li>
     </ul>
    </div>
   </div>
 
-  <!-- ---------------- ARRIVAL ---------------- -->
-  <div class="hub-panel" data-tab="arrival" hidden>
-   <div class="beat">
-    <div class="beat-h"><h3>1 · Docking at Low Dock</h3><span class="t">10 min · as before, without CAR-B</span></div>
-    <p class="read">Tamsin is a hollow rock spinning slowly enough to walk in. The ferry noses into Low Dock between a Choir corsair and an ore hauler painted so many times it has no colour left, and the dockmaster comes aboard and asks your tonnage. Twice.</p>
+  <!-- ---------------- HOTEL ---------------- -->
+  <div class="hub-panel" data-tab="hotel" hidden>
+   <div class="beat" style="--c:var(--teal)">
+    <div class="beat-h"><h3>Mid tiers: the hotel</h3><span class="t">30–40 min · your notes: the goal is the penthouse</span></div>
+    <p class="read">The hotel floors are quiet in the way only expensive places are. Black carpet swallows your footsteps. The corridor curves away in both directions, lined with doors of dark wood, and between every pair of doors there's a niche with a marble saint in it, hands folded, eyes lowered. One of them turns its head, very slightly, to follow you.</p>
     <ul>
-     <li><a href="#wiki/harl-brenn">Dockmaster Brenn</a> doesn't ask names. Amelda's crates go on a Halvorsen float to <a href="#wiki/warehouse-6">Bonded Warehouse 6</a>.</li>
-     <li><a href="#wiki/courtesy-7">COURTESY-7</a> greets the ferry with a laminated welcome card. With CAR-B back on Saint Vey, the PCs are the only ones who'll notice what he used to be.</li>
-     <li>There are no customs at a free harbor, but the Halvorsen ferry files its manifest with Commonweal. The nav core is "40 kg, personal effects."</li>
+     <li><b>Layout</b> (<em>suggestion</em>): four hotel floors (the old Mausoleum Deck), each a ring of suites around a lift lobby. Guest lifts run from the Narthex and the dome; the service lift runs from the laundry. On the fourth floor, one gilded lift goes to the penthouse.</li>
+     <li><b>Badges:</b> each lift lobby has a reader. A silver badge or a guest sigil opens floors 1–4. Only a gold sigil opens the penthouse lift. There are four: Rex's, the floor manager's, Vesper's, and the security office's.</li>
+    </ul>
+   </div>
+
+   <div class="beat" style="--c:var(--haz)">
+    <div class="beat-h"><h3>The threat: security</h3><span class="t">your notes: worst if they're not dressed as workers</span></div>
+    <ul>
+     <li><b>The saints</b> (<em>suggestion</em>): the statues' eyes are lenses, watched from the security office under the floor. Staff in uniform aren't flagged. Anyone else in a corridor without a sigil is: Stealth DC 14 per corridor, or +1 Heat and a patrol is sent.</li>
+     <li><b>Lobby guards:</b> one <a href="#wiki/undertakers">Undertaker</a> at each lift lobby with a reader. A uniform and a silver badge walks past. A guest walks past with a sigil. Anyone else needs a reason (Deception DC 14).</li>
+     <li><b>Patrols:</b> two Undertakers walk the floors. Each scene, roll a d6: on a 1–2 they turn the corner. At Heat 3 there are two pairs.</li>
+     <li><b>The security office</b> is in the Columbarium, under the floor: <a href="#wiki/sexton-garrow">Sexton Garrow</a> <em>(suggestion)</em> and a wall of saints' eyes. Get in there and the lenses can be looped for ten minutes (tinker's tools or hacking, DC 14), which makes the hotel a lot easier.</li>
+    </ul>
+   </div>
+
+   <div class="beat" style="--c:var(--amber)">
+    <div class="beat-h"><h3>The way up to the penthouse</h3><span class="t">pick one</span></div>
+    <div class="tbl"><table>
+     <tr><th>Way</th><th>How</th><th>Check</th></tr>
+     <tr><td><b>The penthouse lift</b></td><td>A gold sigil (Rex's, lifted at the table, or the floor manager's), and past the Undertaker on the fourth-floor lobby.</td><td>Sigil, or Deception DC 16 to make him use his</td></tr>
+     <tr><td><b>Room service</b></td><td>Rex orders on the hour: wine, food, and "company" once the Rex clock reaches 2. The monks expect the trolley. Take its place.</td><td>Deception or Performance DC 14 at the door, in uniform</td></tr>
+     <tr><td><b>The company</b></td><td>Invited by Rex at the table (Route 2). They ride up in the gilded lift as guests, past everyone.</td><td>Persuasion DC 15 at the table</td></tr>
+     <tr><td><b>The linen chute</b></td><td>The penthouse has its own chute down to the laundry. It's a tight, steep climb up, and a fast way down.</td><td>Athletics DC 15 (Small creatures: advantage)</td></tr>
+     <tr><td><b>The hull</b></td><td>Out a fourth-floor service airlock and up the outside of the station to the penthouse's dome. Magboots or Rusty's armor give advantage.</td><td>Athletics DC 14; a slip is 2d6 and +1 Heat</td></tr>
+    </table></div>
+   </div>
+  </div>
+
+  <!-- ---------------- PENTHOUSE ---------------- -->
+  <div class="hub-panel" data-tab="penthouse" hidden>
+   <div class="beat" style="--c:var(--lil)">
+    <div class="beat-h"><h3>The penthouse: the Catafalque</h3><span class="t">30–45 min</span></div>
+    <p class="read">The lift opens on candlelight. The penthouse was the station's high altar once, and someone has made it into a bordello for a bishop: red velvet over the old stone, gold on everything, half-empty bottles on the altar rail, a dome of glass overhead with Tamsin turning slowly through it. It smells of incense and spilled wine. Somewhere beyond an arch, a man is praying under his breath, and he isn't stopping.</p>
+    <ul>
+     <li><b>The vestibule:</b> the lift doors, and one Monastic Guard standing beside them.</li>
+     <li><b>The salon:</b> velvet, the dome, Rex's debris (a losing ledger, letters he shouldn't keep, an empty purse).</li>
+     <li><b>The bedchamber</b> (your notes: carnality): it's obvious what the Cardinal does here. <em>Suggestion:</em> earlier "company" may still be asleep in it, and may scream.</li>
+     <li><b>The oratory:</b> a side chapel behind the arch. The reliquary stands on a stone plinth, with the second guard kneeling in front of it.</li>
+     <li><b>The linen chute</b> is behind a panel in the bedchamber.</li>
+    </ul>
+   </div>
+
+   <div class="beat" style="--c:var(--haz)">
+    <div class="beat-h"><h3>The two Monastic Guards</h3><span class="t">your notes: take them out without raising the alarm</span></div>
+    <p><a href="#wiki/rex-monks">Brother Tullus and Brother Amand</a> <em>(names: suggestion)</em>. One at the door, one at the plinth. They swap every hour, when the Rex clock ticks.</p>
+    <ul>
+     <li><b>How the alarm works</b> (<em>suggestion</em>): they're under a vow of silence, so they never shout. Each wears a vigil bead on a cord at his wrist, and pressing it is an action. It rings every bell on the station. A guard who is grappled has to break free first. A guard who's unconscious, paralysed, stunned or asleep can't press it.</li>
+     <li><b>Doing it quietly:</b> surprise, then drop or stun both before either takes a turn. Or grapple one and silence the other. Or drug the room-service wine (a poisoner's kit, or a Medicine check DC 13 to dose it right; Con save DC 13 or asleep for an hour). <i>Sleep</i>, <i>hold person</i> and <i>command</i> ("Kneel") are all good tools.</li>
+     <li><b>Talking:</b> they expect the trolley, and the company. They don't expect anyone to touch the plinth. A PC who sounds like they came from the Pontifex (Religion DC 15 to know the forms, then Deception DC 16) can send one of them downstairs for ten minutes.</li>
+     <li><b>At the hour</b> they pray for a minute: disadvantage on Perception while they do.</li>
+     <li><b>At Heat 4</b> they've been warned: no surprise, both awake at the plinth.</li>
+    </ul>
+    <h4>Monastic Guard <em>(stat block, suggestion)</em></h4>
+    <div class="tbl"><table>
+     <tr><td><b>AC</b> 15 (unarmored defense) · <b>HP</b> 33 (6d8+6) · <b>Speed</b> 40 ft</td></tr>
+     <tr><td>Str 12 · Dex 16 · Con 12 · Int 10 · Wis 15 · Cha 9 · Perception +4, Insight +4, Religion +2 · CR 2</td></tr>
+     <tr><td><b>Multiattack:</b> two unarmed strikes, +5 to hit, 1d8+3 bludgeoning.</td></tr>
+     <tr><td><b>Stunning Strike (recharge 5–6):</b> on a hit, the target makes a DC 12 Con save or is stunned until the end of the guard's next turn.</td></tr>
+     <tr><td><b>Vigil Bead:</b> as an action, rings the alarm. <b>Deflect (reaction):</b> reduce a ranged weapon hit by 1d10+3.</td></tr>
+     <tr><td><b>Relic-sense:</b> hears relics singing within 30 ft. The <a href="#wiki/platinum-shard">shard</a> counts: Perception against the PCs' Stealth, at advantage.</td></tr>
+    </table></div>
+    <p class="dim">If two of these are too much for the party, use the SRD <b>Guard</b> with AC 15 and the Vigil Bead.</p>
+   </div>
+
+   <div class="beat" style="--c:var(--amber)">
+    <div class="beat-h"><h3>The reliquary and its trap</h3><span class="t">your notes</span></div>
+    <p>The reliquary (<a href="#wiki/rex-reliquary">wiki</a>) is the size of a hymnal, black lacquer and silver, on a consecrated stone plinth. <b>It is trapped. If the relics or the reliquary are moved, the alarm goes off.</b></p>
+    <div class="tbl"><table>
+     <tr><th>Step</th><th>Check</th><th>What it means</th></tr>
+     <tr><td><b>Identify the trap</b></td><td class="n">Religion DC 16</td><td>Without it they can't identify the trap, and so can't try to disarm it. <em>Suggestion, what they learn:</em> it's a Reliquarian vigil-ward. The plinth listens to the relics. Lift the case or take a relic from its niche, and it tolls every bell on the station.</td></tr>
+     <tr><td><b>Disarm it</b></td><td class="n">Sleight of Hand DC 19</td><td>Without it they can't disarm it. Once it's disarmed, the case lifts off the plinth in silence, still closed.</td></tr>
+    </table></div>
+    <ul>
+     <li><em>Suggestions:</em> anyone may try to identify it once. Help gives advantage on either check. On a failed disarm, a miss by 5 or more sets it off; a smaller miss makes the plinth hum (+1 Heat), and they can try again after a minute.</li>
+     <li><b>Disarming doesn't need anyone to touch a relic.</b> The case stays shut, so Sallow's bonus is still on the table.</li>
+     <li><b>If they can't beat it,</b> they can still take it: plan the escape first, then lift the case and run with the bells ringing (<a href="#tonight/alarm">Alarm</a>).</li>
+     <li><em>Suggestion:</em> within 30 ft of the plinth, the <a href="#wiki/platinum-shard">shard</a> starts to sing, softly. The monk at the plinth hears it.</li>
+    </ul>
+   </div>
+
+   <div class="beat" style="--c:var(--lan)">
+    <div class="beat-h"><h3>If V'an touches a relic</h3><span class="t">your notes</span></div>
+    <p>Skin on relic, not the case. He sees the Eye and hears the word "Pontifex."</p>
+    <p class="read">The relic is warm, like a hand. Then the room is gone. There is a black eye the size of the sky, ringed with fire, and it is turning toward you. It isn't looking at you. It's looking at something standing just behind you, something that has been there a long time. A voice that isn't a voice, from everywhere at once, says one word: Pontifex.</p>
+    <ul>
+     <li class="secret"><b>Canon:</b> the <a href="#wiki/van-artifact">artifact</a>'s last bearer was the <a href="#wiki/ninth-pontifex">Ninth Pontifex</a>, and his memories are buried in V'an's head. The Eye sees who's behind V'an.</li>
+     <li><em>Suggestion:</em> V'an is incapacitated until the end of his next turn. If it's the Ninth's Rosary, he knows the bead count before he counts, and one prayer only a Pontifex is taught.</li>
+     <li><em>Suggestion:</em> a monk who sees it happen drops to one knee. For one round, he does nothing at all.</li>
+     <li>Moving the relic to touch it still sets off the trap, unless it's disarmed.</li>
+    </ul>
+   </div>
+  </div>
+
+  <!-- ---------------- ESCAPE ---------------- -->
+  <div class="hub-panel" data-tab="escape" hidden>
+   <p>Two versions: <b>quiet</b>, if the bells haven't rung, and <b>loud</b>, on the <a href="#tonight/alarm">Alarm</a> tab. Everything here is a <em>suggestion</em>.</p>
+   <div class="beat" style="--c:var(--ok)">
+    <div class="beat-h"><h3>Quiet: walking out</h3><span class="t">20 min</span></div>
+    <p>Nobody knows yet. The clock that matters now is the <b>Rex clock</b>: when it hits 4, Rex goes upstairs and finds the monks, and the alarm rings 15 minutes later.</p>
+    <ul>
+     <li><b>The way they came,</b> in reverse, carrying a hymnal-sized case under a coat, on a tray or in a linen cart. Every tier gets one check at the same DC as on the way up. A fail is +1 Heat, not the alarm.</li>
+     <li><b>The relic scan</b> only runs at the dome door. Keep the case out of the high rollers' tier.</li>
+     <li><b>The tether lift</b> runs every 40 minutes. When they reach the Narthex, roll a d4 × 10 minutes of waiting, with a case they shouldn't have and a floor manager doing his rounds.</li>
+     <li><b>The laundry run:</b> down the penthouse's linen chute (Acrobatics DC 12 to land well) and into a bin. The night's linen goes down the tether at 02:00 in sealed carts. They ride it to the Spindle crown.</li>
+     <li><b>Outside:</b> from a service airlock, ride the tether lift's roof down. Nine kilometers in the cold: Athletics DC 14 to hold on, Con save DC 12 or a level of exhaustion.</li>
     </ul>
    </div>
    <div class="beat" style="--c:var(--teal)">
-    <div class="beat-h"><h3>2 · The datapad checks in</h3><span class="t">5 min</span></div>
-    <p><b>Your notes:</b> they have to check in with the datapad, which lets certain key players know they're on-world. They don't have Ledgerline yet.</p>
-    <p class="read">At the bottom of the ferry ramp there's a yellow line on the deck and a Commonweal kiosk the height of a child. WELCOME TO FREE HARBOR TAMSIN. ALL ARRIVALS MUST REGISTER A DEVICE. NON-CITIZENS: PLEASE HOLD YOUR DEVICE TO THE PLATE. The datapad chimes. DEVICE REGISTERED: K. VARGAS · TIER 3 · STATUS UNDER REVIEW. ENJOY YOUR STAY.</p>
+    <div class="beat-h"><h3>The handoff</h3><span class="t">Low Dock tram terminus</span></div>
     <ul>
-     <li><b>Who learns they're here</b> (<em>suggestion</em>): <a href="#wiki/marra-tesk">Marra</a> (she reads the registry and the manifests), <a href="#wiki/mr-sallow">Sallow</a> (through Marra, by evening), <a href="#wiki/corwin-hask">Hask's Sable team</a> (they've had an alert on Vargas's pad since the Grave), and <a href="#wiki/shadow-proprietor">the shadow proprietor</a>, which always knows.</li>
-     <li>The pad's home screen now shows a single new tile: a Commonweal notice, "Ledgerline: Tamsin works here. Install?" They can ignore it. The city will keep asking (see <a href="#tonight/city">The city</a>).</li>
+     <li><b>The locker:</b> the listing says locker 0-0-0 at the Low Dock tram terminus, with the code sent once they board the tether.</li>
+     <li><b>Sallow comes himself.</b> He's desperate, so he's there, in the grey coat, at 3 in the morning. He checks the seals first, and asks one question: "Did anyone touch them?"</li>
+     <li><b>Pay:</b> 8,000 cr, plus 2,000 if the case is unopened (10,000 + 2,000 if they pushed him). Mark it on the <a href="#tonight/LL-2271">gig's page</a> and the <a href="#tonight/money">Money</a> tab adds it up.</li>
+     <li class="secret"><b>If V'an touched one:</b> Sallow notices something in his face. He pays, and later he asks Marra about V'an, not the core.</li>
+     <li><b>Keeping them:</b> a fence pays about 16,000 for all four. Sallow doesn't post a recovery gig. He comes in person, which is worse.</li>
     </ul>
    </div>
-   <div class="beat">
-    <div class="beat-h"><h3>3 · A place to sleep</h3><span class="t">for you</span></div>
-    <p>Living costs are on the players' <a href="../handouts/tamsin-costs.html" target="_blank" rel="noopener">cost sheet</a>, per galactic standard month (GSM): Low food 10 cr, a Low bunk 30 cr. A coffin bunk in Low Dock is the Low tier; a Spindle hostel room is Average (50 cr); the Mausoleum Deck is very much High. Send the sheet as they step off the ramp.</p>
+   <div class="beat" style="--c:var(--haz)">
+    <div class="beat-h"><h3>The morning after</h3><span class="t">for you</span></div>
+    <ul>
+     <li><b>Rex can't report it</b> (the trip is unrecorded). By noon a new Ledgerline listing appears: "Recover four heirlooms," at triple the pay, from a "verified client," with good descriptions of the thieves if anyone was seen.</li>
+     <li><b>The monks</b> answer to the Pontifex, not Rex. If they're alive, they go after the relics themselves, and they can hear relics. The <a href="#wiki/platinum-shard">shard</a> is a relic too.</li>
+     <li><b>Vesper Lyle</b> knows exactly what happened in her house, and she's owed a favor or a grudge.</li>
+     <li><b>The floor manager</b> loses his job if anyone finds out how they got past him. He'd rather find them first.</li>
+    </ul>
    </div>
   </div>
 
-  <!-- ---------------- THE CORE ---------------- -->
-  <div class="hub-panel" data-tab="core" hidden>
-   <div class="beat" style="--c:var(--amber)">
-    <div class="beat-h"><h3>Freedom to choose</h3><span class="t">20–30 min</span></div>
-    <p><b>Your notes:</b> they get a ping from <a href="#wiki/marra-tesk">Marra</a>, their fixer. She wants to meet. The offer on the nav core is <b>4,000 cr each, to every member of the crew</b>, with a larger cut to the fixer. They can try to undercut her and find a better deal, at significant risk.</p>
-    <p class="read">The datapad buzzes before you've reached the top of the Low Dock lift. A message, no sender name, just a string of numbers you'd recognize if you'd ever owed Marra Tesk money: "Heard you were dead. Glad you're not. Noodle stall, Spindle level 1, the one with the red lamp. Bring nothing. I know what you've got."</p>
-    <ul>
-     <li><b>The meeting.</b> A noodle stall, steam, and Marra with her back to the wall. She wants the <b>600 cr</b> she's owed (she'll wait a week, at 10%), and she wants to know about <a href="#wiki/killora-vargas">Vargas</a> more than either. If they tell her Vargas may be alive, she forgives the debt.</li>
-     <li><b>The offer.</b> Sallow still wants the core. <b>4,000 cr to each of them</b> (8,000 for the two), paid the moment it changes hands. <em>Suggestion:</em> her cut is 5,000, which she'll justify as "the shares of the people who didn't make it." It's a lot. She knows it's a lot.</li>
-     <li><b>Ledgerline.</b> She can be the one who tells them about it: "If you're not selling, you're working. Everyone starts at the bottom. Some people stay there." If the heist is already pinned when she sees their screen, she says, "Don't."</li>
-    </ul>
+  <!-- ---------------- ALARM ---------------- -->
+  <div class="hub-panel" data-tab="alarm" hidden>
+   <p>What happens when the bells ring. Everything here is a <em>suggestion</em>. Run it as a timeline, and a 6-box <b>Lockdown clock</b> for the sweep.</p>
+   <div class="beat" style="--c:var(--haz)">
+    <div class="beat-h"><h3>The bells</h3><span class="t">read once</span></div>
+    <p class="read">It starts as one bell, deep and slow, somewhere below your feet. Then another answers it, and another, until the whole station is tolling like a funeral for someone very important. The candles gutter. The lights drop to red. A calm voice from every wall says: "The house asks all guests to observe a moment of silence. Please remain where you are."</p>
    </div>
-   <h3>The options</h3>
    <div class="tbl"><table>
-    <tr><th>Deal</th><th>Pays</th><th>How</th><th>The risk</th></tr>
-    <tr><td><b>Marra's deal</b> (your notes)</td><td class="n">4,000 each</td><td>Hand it over at the noodle stall. Sallow never appears. Money on the datapad the same hour.</td><td>Almost none, today. <span class="secret">Assay gets the blackbox. Later, Sallow wants to know who else has read it (<a href="#wiki/sally-smacker">Sally</a>).</span></td></tr>
-    <tr><td><b>An Inquisitor</b> (your notes)</td><td class="n"><em>sugg.</em> 12,000</td><td>Through Amelda's buyer: <a href="#wiki/the-inquisitor">the Inquisitor who came asking</a> is in Tamsin to sign for her crates. Or through Cardinal Rex's household, which is right here.</td><td>High. <span class="secret">The core proves the Eye steered the Ash War. The Inquisition wants it buried, and the people who carried it too. The buyer pays, then sends Lictors to "recover the payment." Marra is cut out and knows it.</span></td></tr>
-    <tr><td><b>An auction</b> (your notes)</td><td class="n"><em>sugg.</em> 15,000+</td><td>A Spindle broker runs a sealed-bid sale, three days out. Bidders: Sallow, the Inquisition, Okafor (through a proxy), an Ashborn clan, the Claims Syndicate.</td><td>Very high. Every faction in the Drift learns the core is at Tamsin, and who's selling. Someone tries to steal it before the bids open. Marra is cut out and tells Sallow.</td></tr>
-    <tr><td><b>Keep it</b></td><td class="n">0</td><td>Forty kilos in a Low Dock locker, or under a bunk.</td><td>Sallow's offer lapses on day 3. Then someone stops asking.</td></tr>
+    <tr><th>When</th><th>What happens</th></tr>
+    <tr><td class="n">At once</td><td>The penthouse lift stops wherever it is. Any monk who's conscious comes for the plinth. The floor manager knows, and so does the security office.</td></tr>
+    <tr><td class="n">Round 3</td><td>Two <a href="#wiki/undertakers">Undertakers</a> reach the fourth-floor lobby by the service stair, then two more every 2 rounds, up to eight. They carry stun mauls: they mean to take people alive.</td></tr>
+    <tr><td class="n">Minute 1</td><td>Every hotel lift stops. Badge readers turn red; only gold sigils work. Guests are told to stay in their rooms "for a moment of silence."</td></tr>
+    <tr><td class="n">Minute 2</td><td>Rex hears, at the table. He goes white, and then he goes nowhere: he can't be seen to care. He sends word to the house, "a private matter, end it quietly."</td></tr>
+    <tr><td class="n">Minute 5</td><td>The tether lift stops. The Narthex is sealed, and the relic scan there switches on. In the Gaming Nave the guests are kept at their tables, with free drinks.</td></tr>
+    <tr><td class="n">Minute 10</td><td><b>The sweep starts.</b> <a href="#wiki/sexton-garrow">Sexton Garrow</a> sends teams floor by floor, down from the penthouse and up from the Narthex. Tick the Lockdown clock every 5 minutes, or each time the PCs fail a check to hide. When it fills, they're found.</td></tr>
+    <tr><td class="n">Minute 15</td><td><a href="#wiki/vesper-lyle">Vesper Lyle</a> speaks over every wall: "Whoever is in the Cardinal's rooms. The house has no quarrel with you. Leave what isn't yours, and the service lift will take you home." She means it, mostly.</td></tr>
    </table></div>
+
+   <h3>Ways out when it's loud</h3>
    <div class="grid">
     <div class="panel">
-     <h4>Undercutting Marra</h4>
-     <ul>
-      <li>She'll know within a day: she reads the manifests, and the brokers talk to her.</li>
-      <li>She doesn't threaten. She stops helping, and she tells Sallow exactly who has the core and where they sleep.</li>
-      <li>Persuasion DC 15 (advantage with news of Vargas) gets her to take a smaller cut on a bigger deal instead. She'd rather be part of it than in its way.</li>
-     </ul>
+     <h4>The burial caskets</h4>
+     <p>The station's old funeral pods, in a bay off the Columbarium, right by the laundry. The penthouse's linen chute drops straight there. One person per casket; launching takes an action. It's a ten-minute fall to Tamsin and a landing in the Ring 3 hydroponics: Dex save DC 13 or 3d6 bludgeoning. Ridiculous, and it works.</p>
     </div>
     <div class="panel">
-     <h4>What it buys</h4>
-     <p>Marra's 8,000 is just short of the <a href="#wiki/nasty-nancy">Nasty Nancy</a> (9,000). Any one small gig closes the gap. That's your notes' "world where they use their core money to get one early": with a hull, the travel gigs pay owner-operator rates (<a href="#tonight/LL-2281">2281</a>, <a href="#tonight/LL-2272">2272</a>, and the Premium runs).</p>
+     <h4>Disguise as the monks</h4>
+     <p>Take the guards' robes and walk out carrying the case "to safety, by the Cardinal's order." Undertakers defer to the Cardinal's household. Deception DC 15, or DC 18 if anyone has seen the monks' faces. The vow of silence helps: nobody expects them to talk.</p>
+    </div>
+    <div class="panel">
+     <h4>The hull</h4>
+     <p>Out the penthouse dome's maintenance hatch, or a service airlock, and down the outside to the casket bay or the stalled tether car. Athletics DC 14 per stage (three stages), with Undertakers in suits after them from minute 10.</p>
+    </div>
+    <div class="panel">
+     <h4>Hide and blend in</h4>
+     <p>Stash the case (in a linen cart, a niche among the ashes, a saint's hollow plinth) and join the guests in the Nave. Stealth DC 15 to hide it. The Narthex scan finds relics, so the case has to come out later, by another route. The shard will ping the scan too.</p>
+    </div>
+    <div class="panel">
+     <h4>Deal with the house</h4>
+     <p>Vesper doesn't care about the relics, only about her tables and her Council seat. For a 25% cut, or a favor on the Council, she puts them on the service lift, and tells Rex they went out by casket. Persuasion DC 14 to get her on the comm.</p>
+    </div>
+    <div class="panel">
+     <h4>If they're caught</h4>
+     <p>Nobody dies for this. Undertakers knock people down and lock them in the vestry under the floor. Rex can't call the Inquisition (it's an unrecorded trip), so he comes down himself with the monks and makes an offer: work for him. Or Sallow buys them out from Vesper. Either way, it's the start of next session, not the end of the campaign.</p>
     </div>
    </div>
+   <div class="beat">
+    <div class="beat-h"><h3>Undertakers</h3><span class="t">house security</span></div>
+    <p>SRD <b>Thug</b> with a stun maul: on a hit the target can choose to drop to 0 hit points stable instead of taking damage, and the Undertaker can always choose to knock out instead of kill. Black coats, white gloves, polite. Their chief, <a href="#wiki/sexton-garrow">Sexton Garrow</a>, is a <b>Veteran</b>.</p>
+   </div>
+  </div>
+
+  <!-- ---------------- PEOPLE ---------------- -->
+  <div class="hub-panel" data-tab="people" hidden>
+   <h3>The heist</h3>
+   <div class="tbl"><table>
+    <tr><th>Who</th><th>Where, and what they want tonight</th><th>Stats</th></tr>
+    <tr><td><a href="#wiki/pompelius-rex">Cardinal Pompelius Rex</a></td><td>The high rollers' tier until the Rex clock hits 4, then the penthouse with company. Wants to win once, in front of witnesses, and for no one to know he was here.</td><td>Noble, ring of <i>hold person</i></td></tr>
+    <tr><td><a href="#wiki/mr-sallow">Mr. Sallow</a></td><td>The buyer. Desperate. Waits at Low Dock all night.</td><td>Spy</td></tr>
+    <tr><td><a href="#wiki/rex-monks">Brother Tullus and Brother Amand</a></td><td>The penthouse: one at the door, one at the plinth. Silent.</td><td>Monastic Guard</td></tr>
+    <tr><td><a href="#wiki/ignatius-marrow">Ignatius Marrow</a>, floor manager</td><td>The casino floor and the dome. Knows his staff and every notable gambler.</td><td>Spy (Insight +7, Perception +6)</td></tr>
+    <tr><td><a href="#wiki/sexton-garrow">Sexton Garrow</a> and the <a href="#wiki/undertakers">Undertakers</a></td><td>Security office in the Columbarium; two per floor, a pair on patrol, eight at lockdown.</td><td>Veteran; Thugs with stun mauls</td></tr>
+    <tr><td><a href="#wiki/mother-ossery">Mother Ossery</a></td><td>The laundry. Sees everything, says nothing for 100 cr.</td><td>Commoner</td></tr>
+    <tr><td><a href="#wiki/vesper-lyle">Vesper Lyle</a>, the Undertaker</td><td>Owner. Holds Rex's markers. Cares about her tables, not his suite.</td><td>Noble (Insight +6)</td></tr>
+   </table></div>
+   <h3>Might be there</h3>
+   <div class="tbl"><table>
+    <tr><th>Who</th><th>Why</th><th>Stats</th></tr>
+    <tr><td><a href="#wiki/rook-ebbe">Capt. Rook Ebbe</a></td><td>At Rex's table, betting his Council vote. Help him win and he'll keep Rex playing.</td><td>Bandit Captain</td></tr>
+    <tr><td><a href="#wiki/corwin-hask">Lt. Corwin Hask</a> and two Sable</td><td>Here for Vargas's datapad. A second crew trying not to be seen.</td><td>Veteran + 2 Guards</td></tr>
+    <tr><td><a href="#wiki/teo-aranha">Teo Aranha</a></td><td>If freed in session 2: on the laundry crew, for one night only, as their inside man.</td><td>Commoner</td></tr>
+    <tr><td><a href="#wiki/marra-tesk">Marra Tesk</a></td><td>Told them "Don't." Will want to know how it went.</td><td>Spy</td></tr>
+   </table></div>
   </div>
 
   <!-- ---------------- THE CITY ---------------- -->
@@ -587,8 +842,8 @@ pre.paste{overflow-x:auto;background:#070918;border:1px solid var(--rule);paddin
     <p class="read">The tether lift climbs out of the Spindle's crown in total silence. Below you, Tamsin turns. Above you, the Orbital Obituary hangs on its cable like a lantern on a string: a black cathedral of a station, its windows lit gold, its hull still carved with the names of ten thousand dead spacers it once sent into the dark. A sign over the lift doors reads, in gilt: THE HOUSE WISHES YOU A GOOD DEATH.</p>
     <p class="read">Inside, it's a funeral that never ends, and everyone is having a wonderful time. The Gaming Nave was a chapel of rest: tables stand where biers stood, under stained-glass windows of saints nobody prays to any more. Croupiers in black deal cards with white gloves. Silent "mutes" in mourning veils glide between the tables with trays of drinks, like pallbearers. Somewhere an organ plays something slow. At the top of the nave, under a dome of glass with all of space behind it, is the Requiem Table, and the people sitting at it don't look up.</p>
     <ul>
-     <li><b>What's here:</b> the Narthex (lift lobby and weapons scan), the Gaming Nave, the Requiem Table, the Columbarium service ring, the Mausoleum Deck (guest suites). Owner: <a href="#wiki/vesper-lyle">Vesper Lyle</a>.</li>
-     <li><b>Gig:</b> <a href="#tonight/LL-2271">2271</a>, the heist.</li>
+     <li><b>What's here:</b> the casino floor (the Narthex, the Gaming Nave, the high rollers' dome), the Columbarium service ring under it (laundry, security, the burial caskets), the hotel floors, and the penthouse on top. Owner: <a href="#wiki/vesper-lyle">Vesper Lyle</a>. Session 3 runs it tier by tier: <a href="#tonight/floor">Casino floor</a>.</li>
+     <li><b>Gig:</b> <a href="#tonight/LL-2271">2271</a>, the heist (tonight).</li>
      <li><b>Ledgerline ad:</b> none inside. The Obituary doesn't allow screens. A mute hands each guest a black card: "<i>The house does not rate. The house remembers.</i>"</li>
     </ul>
    </div>
@@ -605,6 +860,7 @@ pre.paste{overflow-x:auto;background:#070918;border:1px solid var(--rule);paddin
    </div>
   </div>
 
+
   <!-- ---------------- GIGS ---------------- -->
   <div class="hub-panel" data-tab="gigs" hidden>
    <div id="gigBoard">
@@ -618,47 +874,6 @@ pre.paste{overflow-x:auto;background:#070918;border:1px solid var(--rule);paddin
    <div id="gigView" hidden></div>
   </div>
 
-  <!-- ---------------- PEOPLE ---------------- -->
-  <div class="hub-panel" data-tab="people" hidden>
-   <h3>Already in play</h3>
-   <div class="tbl"><table>
-    <tr><th>Who</th><th>Wants this session</th><th>Stats</th></tr>
-    <tr><td><a href="#wiki/marra-tesk">Marra Tesk</a></td><td>Her 600 cr, her cut of the core (4,000 each to the crew, more to her), and news of Vargas. Pings them on day 1.</td><td>Spy</td></tr>
-    <tr><td><a href="#wiki/mr-sallow">Mr. Sallow</a></td><td>The core, through Marra, by day 3. Very interested in V'an's scan (<a href="#tonight/LL-2236">2236</a>).</td><td>Spy</td></tr>
-    <tr><td><a href="#wiki/okafor">Lt. Cmdr. Okafor</a></td><td>Hails the ferry, hears the shard, moves on.</td><td>Knight</td></tr>
-    <tr><td><a href="#wiki/the-inquisitor">The Inquisitor who came asking</a></td><td>Signs for Amelda's crates. Would buy the core, and bury it, and them.</td><td>Spy, or Priest</td></tr>
-    <tr><td><a href="#wiki/courtesy-7">COURTESY-7</a></td><td>Five-star reviews. Has a cat (<a href="#tonight/LL-2265">2265</a>).</td><td>Commoner</td></tr>
-    <tr><td><a href="#wiki/car-b">CAR-B</a> <span class="dim">(not here)</span></td><td>Stayed on Saint Vey. Waiting for a call, and a hull.</td><td>—</td></tr>
-   </table></div>
-   <h3>The heist (<a href="#tonight/LL-2271">LL-2271</a>)</h3>
-   <div class="tbl"><table>
-    <tr><th>Who</th><th>Where</th><th>Stats</th></tr>
-    <tr><td><a href="#wiki/pompelius-rex">Cardinal Pompelius Rex</a></td><td>The Requiem Table, from 20:00 on day 3. His yacht at Low Dock, Dock 1.</td><td>Noble, ring of <i>hold person</i></td></tr>
-    <tr><td><a href="#wiki/severa-dunmore">Lictor-Captain Severa Dunmore</a> and 4 Lictors</td><td>The Mausoleum Deck, walking the corridor on the hour</td><td>Veteran, Guards</td></tr>
-    <tr><td><a href="#wiki/deacon-quill">Deacon Absalom Quill</a></td><td>Beside the case. Sings to the lock every hour, then drinks.</td><td>Priest</td></tr>
-    <tr><td><a href="#wiki/vesper-lyle">Vesper Lyle</a>, the Undertaker</td><td>Owner of the Obituary. Holds Rex's markers.</td><td>Noble, Undertakers (Thugs)</td></tr>
-   </table></div>
-   <h3>New at Tamsin</h3>
-   <div class="tbl"><table>
-    <tr><th>Who</th><th>Where</th><th>Gig</th><th>Stats</th></tr>
-    <tr><td><a href="#wiki/mags">Mags</a></td><td>The Lamplighter</td><td><a href="#tonight/LL-2230">2230</a></td><td>Veteran</td></tr>
-    <tr><td><a href="#wiki/corwin-hask">Lt. Corwin Hask</a> <span class="secret">· Sable, hunting Vargas</span></td><td>The Lamplighter's back room</td><td><a href="#tonight/LL-2230">2230</a></td><td>Veteran + 2 Guards</td></tr>
-    <tr><td><a href="#wiki/ama-reede">Sister Ama Reede</a>, <a href="#wiki/perpetua">Sister Perpetua</a></td><td>Spindle hostel, Berth 31</td><td><a href="#tonight/LL-2207">2207</a></td><td>Acolyte, Priest</td></tr>
-    <tr><td><a href="#wiki/biscuit">Biscuit</a></td><td>Spindle market</td><td><a href="#tonight/LL-2211">2211</a></td><td>Animated Armor</td></tr>
-    <tr><td><a href="#wiki/dov-aranha">Dov</a> and <a href="#wiki/teo-aranha">Teo Aranha</a> <span class="secret">· Teo carried the reliquary</span></td><td>Low Dock, stack 40</td><td><a href="#tonight/LL-2214">2214</a></td><td>Commoner</td></tr>
-    <tr><td><a href="#wiki/harl-brenn">Dockmaster Brenn</a> <span class="secret">· paid by the Cardinal's household</span></td><td>Low Dock</td><td><a href="#tonight/LL-2214">2214</a></td><td>Commoner + 2 Thugs</td></tr>
-    <tr><td><a href="#wiki/nu-seven">ν_seven ("Nell")</a></td><td>Warehouse 6, Bay C</td><td><a href="#tonight/LL-2219">2219</a></td><td>Commoner (Animated Armor AC/HP)</td></tr>
-    <tr><td><a href="#wiki/councillor">Councillor</a></td><td>Ring 3 trunk</td><td><a href="#tonight/LL-2223">2223</a></td><td>Giant Constrictor Snake</td></tr>
-    <tr><td><a href="#wiki/hesper-quaye">Capt. Hesper Quaye</a></td><td>The Low Ebb, Dock 3</td><td><a href="#tonight/LL-2241">2241</a> · <a href="#tonight/LL-2272">2272</a></td><td>Veteran</td></tr>
-    <tr><td><a href="#wiki/rook-ebbe">Capt. Rook Ebbe</a></td><td>The Long Margin, Dock 14 · the Requiem Table</td><td><a href="#tonight/LL-2244">2244</a> · <a href="#tonight/LL-2268">2268</a></td><td>Bandit Captain</td></tr>
-    <tr><td><a href="#wiki/ilse-varo">Capt. Ilse Varo</a></td><td>Council Hall</td><td><a href="#tonight/LL-2250">2250</a></td><td>Noble</td></tr>
-    <tr><td><a href="#wiki/yusuf-marek">Yusuf Marek</a></td><td>Habitat block 9</td><td><a href="#tonight/LL-2253">2253</a></td><td>Commoner</td></tr>
-    <tr><td><a href="#wiki/jessa-coil">Jessa Coil</a></td><td>Spindle market (ambush)</td><td><a href="#tonight/LL-2258">2258</a></td><td>Bandit Captain + 4 Bandits, Thug</td></tr>
-    <tr><td><a href="#wiki/wren">Wren</a>, <a href="#wiki/ottilie-sand">Ottilie Sand</a>, <a href="#wiki/ponty">Ponty</a></td><td>Habitat block 4, Commonweal tier desk</td><td><a href="#tonight/LL-2265">2265</a></td><td>Commoner, Cat</td></tr>
-    <tr><td><a href="#wiki/arlo-venn">Arlo Venn</a> ("Mr. Albright")</td><td>The Lamplighter</td><td><a href="#tonight/LL-2268">2268</a></td><td>Commoner</td></tr>
-    <tr><td><a href="#wiki/dace-oduya">Kenji Dace, Mirembe Oduya</a></td><td>The Spindle yard</td><td><a href="#tonight/LL-2276">2276</a></td><td>Commoner</td></tr>
-   </table></div>
-  </div>
 
   <!-- ---------------- MONEY ---------------- -->
   <div class="hub-panel" data-tab="money" hidden>
@@ -715,8 +930,277 @@ pre.paste{overflow-x:auto;background:#070918;border:1px solid var(--rule);paddin
    </div>
   </div>
 
+
   <!-- ---------------- THREADS ---------------- -->
   <div class="hub-panel" data-tab="threads" hidden>
+   <div class="grid">
+    <div class="panel">
+     <h4>Ways the session can end</h4>
+     <ul>
+      <li><b>In a burial casket</b>, falling toward Ring 3 with four relics in their lap.</li>
+      <li><b>At the locker</b>, with Sallow checking the seals and asking, "Did anyone touch them?"</li>
+      <li><b>V'an on his knees</b> in the oratory, saying a word he doesn't know, while the bells start.</li>
+      <li><b>In the vestry</b>, caught, with the Cardinal coming down the stairs to make them an offer.</li>
+      <li><b>Mid-heist</b>, with one hand on the plinth and the Rex clock at 3.</li>
+     </ul>
+    </div>
+    <div class="panel">
+     <h4>Carried over</h4>
+     <ul>
+      <li><a href="#wiki/car-b">CAR-B</a> stayed on Saint Vey, waiting for a hull.</li>
+      <li><a href="#wiki/florb">Florb</a> is somewhere above Saint Vey.</li>
+      <li><a href="#wiki/killora-vargas">Vargas</a> is alive. Sable is hunting her through the datapad.</li>
+      <li>The <a href="#wiki/nav-core">nav core</a>: sold, kept or auctioned in session 2 (no recap yet).</li>
+      <li>The <a href="#wiki/tracking-gems">gems</a> are in Warehouse 6, waiting for the Inquisitor.</li>
+     </ul>
+    </div>
+    <div class="panel">
+     <h4>Secrets in play <span class="tag canon">Canon</span></h4>
+     <ul>
+      <li class="secret"><b>The artifact is the shadow proprietor.</b> It mines the bodies it's put into for <a href="#wiki/crypto-creds">Crypto-Creds</a>.</li>
+      <li class="secret"><b>The artifact's last bearer was the Ninth Pontifex.</b> A relic's touch: the Eye, and "Pontifex."</li>
+      <li class="secret"><b>The "God" of the Abyssal Throne is an AI</b> powered by the black hole. The Eye doesn't want a conscious observer on the Lantern.</li>
+      <li class="secret"><b>Sallow wants the relics desperately.</b> Why is open (<a href="#tonight/job">The job</a>).</li>
+     </ul>
+    </div>
+    <div class="panel">
+     <h4>To decide</h4>
+     <ul>
+      <li>Why Sallow wants the relics, and who he's really working for.</li>
+      <li>What Rex does about it, given he can't report it.</li>
+      <li>Whether the monks go after the relics, and the shard, on their own.</li>
+     </ul>
+    </div>
+    <div class="panel">
+     <h4>After the session</h4>
+     <ul class="todo">
+      <li>Mark LL-2271's outcome, then copy the lines from the <a href="#tonight/money">Money</a> tab into <code>ledgerline/gigs.js</code>.</li>
+      <li>Send Claude the recaps for sessions 2 and 3 (<code>s2</code> and <code>s3</code> wiki pages, <code>seen</code> lines, used hooks).</li>
+      <li>If Rex posts a recovery gig, it needs a listing and a <code>gm/jobs.js</code> entry.</li>
+     </ul>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+
+
+<!-- ============================ LAST TIME ============================ -->
+<section id="session2">
+ <h2><span class="k">S2</span>Last session: session 2, Free Harbor Tamsin <span class="tag draft">Played</span></h2>
+ <p>Wrap up New Bombswick, ride the ferry past the Lantern, dock at Tamsin without CAR-B, choose what to do with the core, then the city, <a href="../ledgerline/" target="_blank" rel="noopener">Ledgerline</a>, and the pinned gig. The city, the gig board and the money are still live in <a href="#tonight/city">Tonight</a>, since the crew is still at Tamsin.</p>
+ <div class="beat" style="--c:var(--ok)">
+  <div class="beat-h"><h3>What happened at the table</h3><span class="t">not recorded yet</span></div>
+  <p>No recap yet. Send one and this box will say what happened: the core, the gigs they took, who they met, and how far they got with the heist. Until then, the plan below is only the plan.</p>
+ </div>
+ <details class="howto">
+  <summary>Open session 2's plan</summary>
+  <p class="dim">The plan as written. Lines marked <b>Canon</b> or "your notes" were yours; everything else was a <em>suggestion</em>. Session 1 is folded up <a href="#session1">below this one</a>.</p>
+  <!-- ---------------- OVERVIEW ---------------- -->
+  <div class="s2-part">
+   <h3 class="s2-h">Overview</h3>
+   <div class="grid">
+    <div class="panel">
+     <h4>The night at a glance · about 4 hours</h4>
+     <ol class="run">
+      <li><b>Wrap up New Bombswick</b> · 15–20 min, skip the last two days · <a href="#session2">Journey</a></li>
+      <li><b>Transit:</b> the Lantern pass, then the Due Diligence's hail · 15 min</li>
+      <li><b>Docking</b> at Low Dock and the datapad check-in · 10 min · <a href="#session2">Arrival</a></li>
+      <li><b>Freedom to choose:</b> Marra's ping, the meeting, the core · 20–30 min · <a href="#session2">The core</a></li>
+      <li><b>The city and Ledgerline</b>: a walk, the ads, the app · 10–15 min · <a href="#tonight/city">The city</a></li>
+      <li><b>Gigs:</b> one or two small ones, or straight to the heist · about 2 hours · <a href="#tonight/gigs">Gigs</a></li>
+      <li><b>End</b> mid-heist, on the locker, or with a hull they can afford · <a href="#session2">Threads</a></li>
+     </ol>
+    </div>
+    <div class="panel">
+     <h4>Where they stand when they dock</h4>
+     <ul>
+      <li><b>Money:</b> none on Ledgerline (they don't have it yet), and whatever they carried off Saint Vey. Put any cash in <code>profile.extra</code>.</li>
+      <li><b>They have:</b> the <a href="#wiki/nav-core">nav core</a> (never networked), <a href="#wiki/platinum-shard">Vargas's relic</a>, <a href="#wiki/datapad">Vargas's datapad</a>.</li>
+      <li><b>They owe:</b> <a href="#wiki/marra-tesk">Marra</a> 600 cr. V'an owes his "sister" 800 cr.</li>
+      <li><b>Not with them:</b> <a href="#wiki/car-b">CAR-B</a>. He stayed on Saint Vey.</li>
+      <li><b>Came with them:</b> <a href="#wiki/amelda">Amelda</a>'s 30 crates of <a href="#wiki/tracking-gems">tracking gems</a>, now in <a href="#wiki/warehouse-6">Warehouse 6</a>.</li>
+     </ul>
+    </div>
+   </div>
+
+   <h3>Clocks</h3>
+   <p class="dim">What happens whether they act or not. Day 1 is the day the ferry docks.</p>
+   <div class="tbl"><table>
+    <tr><th>When</th><th>What happens</th><th>Changes if</th></tr>
+    <tr><td class="n">Day 1</td><td>The datapad checks in with the port registry. <b>Within the hour</b>, Marra pings them. That evening <a href="#wiki/mr-sallow">Sallow</a> knows, the <a href="#wiki/corwin-hask">Sable team</a> knows, and so does whoever reads the registry for <a href="#wiki/shadow-proprietor">the shadow proprietor</a>.</td><td>They keep the pad off. The port fines them 50 cr for an unregistered arrival on day 2, and the check-in happens anyway.</td></tr>
+    <tr><td class="n">When they install Ledgerline</td><td>Eleven minutes later, <a href="#tonight/LL-2271">LL-2271</a> appears, pinned and "matched to your profile." It expires 47 hours later.</td><td>—</td></tr>
+    <tr><td class="n">Day 2</td><td><a href="#wiki/corwin-hask">Hask's Sable team</a> takes the Lamplighter's back room and starts showing Vargas's picture.</td><td>—</td></tr>
+    <tr><td class="n">Day 2, midnight</td><td><a href="#wiki/teo-aranha">Teo</a>'s container ships out on a Caddis outbound, and with him the best way to case the heist.</td><td>They free him first (<a href="#tonight/LL-2214">LL-2214</a>).</td></tr>
+    <tr><td class="n">Day 3</td><td><b>Council week opens.</b> The impound auction (the <a href="#wiki/net-settlement">Net Settlement</a> among the lots). Sallow's offer for the core lapses at sundown.</td><td>They've sold the core already, or Marra stalls him for them.</td></tr>
+    <tr><td class="n">Day 3, 20:00</td><td><b>The Requiem Table sits</b> at the <a href="#wiki/orbital-obituary">Orbital Obituary</a>. <a href="#wiki/pompelius-rex">Cardinal Rex</a> plays until he's lost (the Rex clock). This is the heist window.</td><td>—</td></tr>
+    <tr><td class="n">Day 5</td><td>Rex's yacht leaves Tamsin, with or without his relics.</td><td>The relics are gone. Then he stays, and posts a recovery gig.</td></tr>
+   </table></div>
+
+   <div class="grid">
+    <div class="panel">
+     <h4>Good first gigs</h4>
+     <p>Premium unlocks at ★ 4.5 after three rated gigs. The fastest five stars are <a href="#tonight/LL-2265">the lost cat</a> (80 cr), <a href="#tonight/LL-2241">the witness job</a> (150) and <a href="#tonight/LL-2236">the implant trial</a> (1,200, and a scam that eats Rusty). For a fight, try <a href="#tonight/LL-2223">the eels</a> or <a href="#tonight/LL-2258">the ore carts</a>. To case the heist, free <a href="#tonight/LL-2214">Teo</a>. With a ship, look at <a href="#tonight/LL-2281">the medicine run</a> and <a href="#tonight/LL-2272">the skim</a>.</p>
+    </div>
+    <div class="panel">
+     <h4>Before the players arrive</h4>
+     <ul class="todo">
+      <li>Screenshot the <a href="../handouts/tamsin-costs.html" target="_blank" rel="noopener">cost sheet</a> (living costs, V'an's standing order, hulls for sale) and send it when they dock.</li>
+      <li>Have the <a href="../ledgerline/" target="_blank" rel="noopener">Ledgerline</a> link ready, but don't send it until they install the app.</li>
+      <li><b>Owlbear</b> (<a href="#library">Library</a>): Space station set (the Obituary's decks), Final Journey Cantina (the gaming nave, and the Lamplighter), Airlock 4 (the hull walk), Secret lab (Rex's suite, and the Assay clinic), Metro station (Low Dock).</li>
+      <li><b>SRD stat blocks:</b> Noble (Rex, Vesper Lyle), Veteran (Dunmore), Guard (Lictors), Priest (Deacon Quill), Thug (Undertakers), Spy (Marra, Sallow), Commoner.</li>
+     </ul>
+    </div>
+   </div>
+  </div>
+
+  <!-- ---------------- JOURNEY ---------------- -->
+  <div class="s2-part">
+   <h3 class="s2-h">Journey</h3>
+   <div class="beat" style="--c:var(--ok)">
+    <div class="beat-h"><h3>1 · Wrapping up New Bombswick</h3><span class="t">15–20 min · skip the last two days</span></div>
+    <p>Two galactic standard weeks between the deal and the ferry. Montage most of it. Ask each player for one thing they did, then run one or two short scenes and cut to the pad.</p>
+    <ul>
+     <li><b>The loading job.</b> Thirty crates, invisible gems, one long night on the <a href="#wiki/hcafp">HCAFP</a> floor with <a href="#wiki/amelda">Amelda</a> counting. A good place for a nervous moment: a Med-Prol patrol walks through mid-load.</li>
+     <li><b>Loose ends.</b> Anything they still want from <a href="#wiki/sally-smacker">Sally</a> (she's read the blackbox) or <a href="#wiki/popsocopolis">Father Pops</a> (who knows where Anselm went, and won't say).</li>
+     <li><b>Rumor of the orb.</b> One more sighting of <a href="#wiki/florb">Florb</a>, high up, at dusk. Nobody can reach it.</li>
+     <li><b>CAR-B stays (your notes).</b> At the pad he doesn't board. Let the table decide why, or offer one: he won't leave the saloon unsold, he won't fly on a Halvorsen ferry with a Halvorsen serial, or "Call me when you've got a hull, patients." He presses a bag of glams on them for the road.</li>
+     <li><b>Skip the last two days.</b> Cut from the farewell to the ferry's ramp closing.</li>
+    </ul>
+   </div>
+   <div class="beat" style="--c:var(--lan)">
+    <div class="beat-h"><h3>2 · The Lantern pass</h3><span class="t">10 min · days 5 to 7 aboard</span></div>
+    <p>Saint Vey to Tamsin is 27 parsecs, about 11 days on the <a href="#wiki/prudent-margin">Prudent Margin</a>. The straight line passes <b>under 2 parsecs from the Lantern</b> (closest on day 6, about 1.7 pc), the closest the PCs have ever been to it.</p>
+    <p class="read">On the sixth night the ferry's lights dim by themselves, just for a moment, and every screen aboard flickers. Through the observation port, off to one side, there's a light that isn't a star. It's too steady for a star, and it's the colour of a candle seen through a closed eyelid.</p>
+    <ul>
+     <li><b>Interference (your notes).</b> Comms crackle, the datapad's clock skips, and the ferry's nav keeps correcting a drift nobody can find.</li>
+     <li class="secret"><b>V'an's artifact pulls (your notes)</b>, beckoning him almost imperceptibly towards the Lantern. Don't explain it. Ask V'an's player which way he turns in his sleep, and which window he keeps finding himself at.</li>
+     <li class="secret"><b>The shard stops singing (your notes)</b>, for the whole pass. For the first time since the Grave, V'an hears nothing from it.</li>
+    </ul>
+   </div>
+   <div class="beat" style="--c:var(--haz)">
+    <div class="beat-h"><h3>3 · The hail</h3><span class="t">5–10 min · day 7, just past halfway</span></div>
+    <p>Midway through the journey, the <a href="#wiki/due-diligence">Due Diligence</a> hails the Prudent Margin and asks for a passenger list.</p>
+    <p class="read">A shape slides out of the dark alongside you: long, grey, unlit except for the running lights along its spine. The ferry's speakers crackle. "Prudent Margin, this is Sable cruiser Due Diligence. Transmit your passenger manifest. Hold your course." On the bridge, the captain sighs, wipes his hands on his trousers, and reaches for the comm.</p>
+    <ul>
+     <li><b>As the captain responds, the shard begins to sing (your notes)</b>, loud and sudden after days of silence, as if it had been holding its breath.</li>
+     <li><b>The Due Diligence moves on (your notes).</b> No boarding and no reply. Its running lights fall behind, and it's gone.</li>
+     <li class="secret"><em>Suggestion:</em> <a href="#wiki/okafor">Okafor</a> read the manifest, and her sensors logged "relic emission, brief, not pursued." She heard it and chose to let them go. She'll remember the names.</li>
+     <li>If the players want to act: the crew's names are on the manifest only as "passengers (2), Saint Vey." Amelda booked them. There's nothing to do but listen.</li>
+    </ul>
+   </div>
+  </div>
+
+  <!-- ---------------- ARRIVAL ---------------- -->
+  <div class="s2-part">
+   <h3 class="s2-h">Arrival</h3>
+   <div class="beat">
+    <div class="beat-h"><h3>1 · Docking at Low Dock</h3><span class="t">10 min · as before, without CAR-B</span></div>
+    <p class="read">Tamsin is a hollow rock spinning slowly enough to walk in. The ferry noses into Low Dock between a Choir corsair and an ore hauler painted so many times it has no colour left, and the dockmaster comes aboard and asks your tonnage. Twice.</p>
+    <ul>
+     <li><a href="#wiki/harl-brenn">Dockmaster Brenn</a> doesn't ask names. Amelda's crates go on a Halvorsen float to <a href="#wiki/warehouse-6">Bonded Warehouse 6</a>.</li>
+     <li><a href="#wiki/courtesy-7">COURTESY-7</a> greets the ferry with a laminated welcome card. With CAR-B back on Saint Vey, the PCs are the only ones who'll notice what he used to be.</li>
+     <li>There are no customs at a free harbor, but the Halvorsen ferry files its manifest with Commonweal. The nav core is "40 kg, personal effects."</li>
+    </ul>
+   </div>
+   <div class="beat" style="--c:var(--teal)">
+    <div class="beat-h"><h3>2 · The datapad checks in</h3><span class="t">5 min</span></div>
+    <p><b>Your notes:</b> they have to check in with the datapad, which lets certain key players know they're on-world. They don't have Ledgerline yet.</p>
+    <p class="read">At the bottom of the ferry ramp there's a yellow line on the deck and a Commonweal kiosk the height of a child. WELCOME TO FREE HARBOR TAMSIN. ALL ARRIVALS MUST REGISTER A DEVICE. NON-CITIZENS: PLEASE HOLD YOUR DEVICE TO THE PLATE. The datapad chimes. DEVICE REGISTERED: K. VARGAS · TIER 3 · STATUS UNDER REVIEW. ENJOY YOUR STAY.</p>
+    <ul>
+     <li><b>Who learns they're here</b> (<em>suggestion</em>): <a href="#wiki/marra-tesk">Marra</a> (she reads the registry and the manifests), <a href="#wiki/mr-sallow">Sallow</a> (through Marra, by evening), <a href="#wiki/corwin-hask">Hask's Sable team</a> (they've had an alert on Vargas's pad since the Grave), and <a href="#wiki/shadow-proprietor">the shadow proprietor</a>, which always knows.</li>
+     <li>The pad's home screen now shows a single new tile: a Commonweal notice, "Ledgerline: Tamsin works here. Install?" They can ignore it. The city will keep asking (see <a href="#tonight/city">The city</a>).</li>
+    </ul>
+   </div>
+   <div class="beat">
+    <div class="beat-h"><h3>3 · A place to sleep</h3><span class="t">for you</span></div>
+    <p>Living costs are on the players' <a href="../handouts/tamsin-costs.html" target="_blank" rel="noopener">cost sheet</a>, per galactic standard month (GSM): Low food 10 cr, a Low bunk 30 cr. A coffin bunk in Low Dock is the Low tier; a Spindle hostel room is Average (50 cr); the Mausoleum Deck is very much High. Send the sheet as they step off the ramp.</p>
+   </div>
+  </div>
+
+  <!-- ---------------- THE CORE ---------------- -->
+  <div class="s2-part">
+   <h3 class="s2-h">The core</h3>
+   <div class="beat" style="--c:var(--amber)">
+    <div class="beat-h"><h3>Freedom to choose</h3><span class="t">20–30 min</span></div>
+    <p><b>Your notes:</b> they get a ping from <a href="#wiki/marra-tesk">Marra</a>, their fixer. She wants to meet. The offer on the nav core is <b>4,000 cr each, to every member of the crew</b>, with a larger cut to the fixer. They can try to undercut her and find a better deal, at significant risk.</p>
+    <p class="read">The datapad buzzes before you've reached the top of the Low Dock lift. A message, no sender name, just a string of numbers you'd recognize if you'd ever owed Marra Tesk money: "Heard you were dead. Glad you're not. Noodle stall, Spindle level 1, the one with the red lamp. Bring nothing. I know what you've got."</p>
+    <ul>
+     <li><b>The meeting.</b> A noodle stall, steam, and Marra with her back to the wall. She wants the <b>600 cr</b> she's owed (she'll wait a week, at 10%), and she wants to know about <a href="#wiki/killora-vargas">Vargas</a> more than either. If they tell her Vargas may be alive, she forgives the debt.</li>
+     <li><b>The offer.</b> Sallow still wants the core. <b>4,000 cr to each of them</b> (8,000 for the two), paid the moment it changes hands. <em>Suggestion:</em> her cut is 5,000, which she'll justify as "the shares of the people who didn't make it." It's a lot. She knows it's a lot.</li>
+     <li><b>Ledgerline.</b> She can be the one who tells them about it: "If you're not selling, you're working. Everyone starts at the bottom. Some people stay there." If the heist is already pinned when she sees their screen, she says, "Don't."</li>
+    </ul>
+   </div>
+   <h3>The options</h3>
+   <div class="tbl"><table>
+    <tr><th>Deal</th><th>Pays</th><th>How</th><th>The risk</th></tr>
+    <tr><td><b>Marra's deal</b> (your notes)</td><td class="n">4,000 each</td><td>Hand it over at the noodle stall. Sallow never appears. Money on the datapad the same hour.</td><td>Almost none, today. <span class="secret">Assay gets the blackbox. Later, Sallow wants to know who else has read it (<a href="#wiki/sally-smacker">Sally</a>).</span></td></tr>
+    <tr><td><b>An Inquisitor</b> (your notes)</td><td class="n"><em>sugg.</em> 12,000</td><td>Through Amelda's buyer: <a href="#wiki/the-inquisitor">the Inquisitor who came asking</a> is in Tamsin to sign for her crates. Or through Cardinal Rex's household, which is right here.</td><td>High. <span class="secret">The core proves the Eye steered the Ash War. The Inquisition wants it buried, and the people who carried it too. The buyer pays, then sends Lictors to "recover the payment." Marra is cut out and knows it.</span></td></tr>
+    <tr><td><b>An auction</b> (your notes)</td><td class="n"><em>sugg.</em> 15,000+</td><td>A Spindle broker runs a sealed-bid sale, three days out. Bidders: Sallow, the Inquisition, Okafor (through a proxy), an Ashborn clan, the Claims Syndicate.</td><td>Very high. Every faction in the Drift learns the core is at Tamsin, and who's selling. Someone tries to steal it before the bids open. Marra is cut out and tells Sallow.</td></tr>
+    <tr><td><b>Keep it</b></td><td class="n">0</td><td>Forty kilos in a Low Dock locker, or under a bunk.</td><td>Sallow's offer lapses on day 3. Then someone stops asking.</td></tr>
+   </table></div>
+   <div class="grid">
+    <div class="panel">
+     <h4>Undercutting Marra</h4>
+     <ul>
+      <li>She'll know within a day: she reads the manifests, and the brokers talk to her.</li>
+      <li>She doesn't threaten. She stops helping, and she tells Sallow exactly who has the core and where they sleep.</li>
+      <li>Persuasion DC 15 (advantage with news of Vargas) gets her to take a smaller cut on a bigger deal instead. She'd rather be part of it than in its way.</li>
+     </ul>
+    </div>
+    <div class="panel">
+     <h4>What it buys</h4>
+     <p>Marra's 8,000 is just short of the <a href="#wiki/nasty-nancy">Nasty Nancy</a> (9,000). Any one small gig closes the gap. That's your notes' "world where they use their core money to get one early": with a hull, the travel gigs pay owner-operator rates (<a href="#tonight/LL-2281">2281</a>, <a href="#tonight/LL-2272">2272</a>, and the Premium runs).</p>
+    </div>
+   </div>
+  </div>
+
+  <!-- ---------------- PEOPLE ---------------- -->
+  <div class="s2-part">
+   <h3 class="s2-h">People</h3>
+   <h3>Already in play</h3>
+   <div class="tbl"><table>
+    <tr><th>Who</th><th>Wants this session</th><th>Stats</th></tr>
+    <tr><td><a href="#wiki/marra-tesk">Marra Tesk</a></td><td>Her 600 cr, her cut of the core (4,000 each to the crew, more to her), and news of Vargas. Pings them on day 1.</td><td>Spy</td></tr>
+    <tr><td><a href="#wiki/mr-sallow">Mr. Sallow</a></td><td>The core, through Marra, by day 3. Very interested in V'an's scan (<a href="#tonight/LL-2236">2236</a>).</td><td>Spy</td></tr>
+    <tr><td><a href="#wiki/okafor">Lt. Cmdr. Okafor</a></td><td>Hails the ferry, hears the shard, moves on.</td><td>Knight</td></tr>
+    <tr><td><a href="#wiki/the-inquisitor">The Inquisitor who came asking</a></td><td>Signs for Amelda's crates. Would buy the core, and bury it, and them.</td><td>Spy, or Priest</td></tr>
+    <tr><td><a href="#wiki/courtesy-7">COURTESY-7</a></td><td>Five-star reviews. Has a cat (<a href="#tonight/LL-2265">2265</a>).</td><td>Commoner</td></tr>
+    <tr><td><a href="#wiki/car-b">CAR-B</a> <span class="dim">(not here)</span></td><td>Stayed on Saint Vey. Waiting for a call, and a hull.</td><td>—</td></tr>
+   </table></div>
+   <h3>The heist (<a href="#tonight/LL-2271">LL-2271</a>)</h3>
+   <div class="tbl"><table>
+    <tr><th>Who</th><th>Where</th><th>Stats</th></tr>
+    <tr><td><a href="#wiki/pompelius-rex">Cardinal Pompelius Rex</a></td><td>The Requiem Table, from 20:00 on day 3. His yacht at Low Dock, Dock 1.</td><td>Noble, ring of <i>hold person</i></td></tr>
+    <tr><td><a href="#wiki/severa-dunmore">Lictor-Captain Severa Dunmore</a> and 4 Lictors</td><td>The Mausoleum Deck, walking the corridor on the hour</td><td>Veteran, Guards</td></tr>
+    <tr><td><a href="#wiki/deacon-quill">Deacon Absalom Quill</a></td><td>Beside the case. Sings to the lock every hour, then drinks.</td><td>Priest</td></tr>
+    <tr><td><a href="#wiki/vesper-lyle">Vesper Lyle</a>, the Undertaker</td><td>Owner of the Obituary. Holds Rex's markers.</td><td>Noble, Undertakers (Thugs)</td></tr>
+   </table></div>
+   <h3>New at Tamsin</h3>
+   <div class="tbl"><table>
+    <tr><th>Who</th><th>Where</th><th>Gig</th><th>Stats</th></tr>
+    <tr><td><a href="#wiki/mags">Mags</a></td><td>The Lamplighter</td><td><a href="#tonight/LL-2230">2230</a></td><td>Veteran</td></tr>
+    <tr><td><a href="#wiki/corwin-hask">Lt. Corwin Hask</a> <span class="secret">· Sable, hunting Vargas</span></td><td>The Lamplighter's back room</td><td><a href="#tonight/LL-2230">2230</a></td><td>Veteran + 2 Guards</td></tr>
+    <tr><td><a href="#wiki/ama-reede">Sister Ama Reede</a>, <a href="#wiki/perpetua">Sister Perpetua</a></td><td>Spindle hostel, Berth 31</td><td><a href="#tonight/LL-2207">2207</a></td><td>Acolyte, Priest</td></tr>
+    <tr><td><a href="#wiki/biscuit">Biscuit</a></td><td>Spindle market</td><td><a href="#tonight/LL-2211">2211</a></td><td>Animated Armor</td></tr>
+    <tr><td><a href="#wiki/dov-aranha">Dov</a> and <a href="#wiki/teo-aranha">Teo Aranha</a> <span class="secret">· Teo carried the reliquary</span></td><td>Low Dock, stack 40</td><td><a href="#tonight/LL-2214">2214</a></td><td>Commoner</td></tr>
+    <tr><td><a href="#wiki/harl-brenn">Dockmaster Brenn</a> <span class="secret">· paid by the Cardinal's household</span></td><td>Low Dock</td><td><a href="#tonight/LL-2214">2214</a></td><td>Commoner + 2 Thugs</td></tr>
+    <tr><td><a href="#wiki/nu-seven">ν_seven ("Nell")</a></td><td>Warehouse 6, Bay C</td><td><a href="#tonight/LL-2219">2219</a></td><td>Commoner (Animated Armor AC/HP)</td></tr>
+    <tr><td><a href="#wiki/councillor">Councillor</a></td><td>Ring 3 trunk</td><td><a href="#tonight/LL-2223">2223</a></td><td>Giant Constrictor Snake</td></tr>
+    <tr><td><a href="#wiki/hesper-quaye">Capt. Hesper Quaye</a></td><td>The Low Ebb, Dock 3</td><td><a href="#tonight/LL-2241">2241</a> · <a href="#tonight/LL-2272">2272</a></td><td>Veteran</td></tr>
+    <tr><td><a href="#wiki/rook-ebbe">Capt. Rook Ebbe</a></td><td>The Long Margin, Dock 14 · the Requiem Table</td><td><a href="#tonight/LL-2244">2244</a> · <a href="#tonight/LL-2268">2268</a></td><td>Bandit Captain</td></tr>
+    <tr><td><a href="#wiki/ilse-varo">Capt. Ilse Varo</a></td><td>Council Hall</td><td><a href="#tonight/LL-2250">2250</a></td><td>Noble</td></tr>
+    <tr><td><a href="#wiki/yusuf-marek">Yusuf Marek</a></td><td>Habitat block 9</td><td><a href="#tonight/LL-2253">2253</a></td><td>Commoner</td></tr>
+    <tr><td><a href="#wiki/jessa-coil">Jessa Coil</a></td><td>Spindle market (ambush)</td><td><a href="#tonight/LL-2258">2258</a></td><td>Bandit Captain + 4 Bandits, Thug</td></tr>
+    <tr><td><a href="#wiki/wren">Wren</a>, <a href="#wiki/ottilie-sand">Ottilie Sand</a>, <a href="#wiki/ponty">Ponty</a></td><td>Habitat block 4, Commonweal tier desk</td><td><a href="#tonight/LL-2265">2265</a></td><td>Commoner, Cat</td></tr>
+    <tr><td><a href="#wiki/arlo-venn">Arlo Venn</a> ("Mr. Albright")</td><td>The Lamplighter</td><td><a href="#tonight/LL-2268">2268</a></td><td>Commoner</td></tr>
+    <tr><td><a href="#wiki/dace-oduya">Kenji Dace, Mirembe Oduya</a></td><td>The Spindle yard</td><td><a href="#tonight/LL-2276">2276</a></td><td>Commoner</td></tr>
+   </table></div>
+  </div>
+
+  <!-- ---------------- THREADS ---------------- -->
+  <div class="s2-part">
+   <h3 class="s2-h">Threads</h3>
    <div class="grid">
     <div class="panel">
      <h4>Ways the session can end</h4>
@@ -767,13 +1251,11 @@ pre.paste{overflow-x:auto;background:#070918;border:1px solid var(--rule);paddin
     </div>
    </div>
   </div>
- </div>
+ </details>
 </section>
 
-
-<!-- ============================ LAST TIME ============================ -->
 <section id="session1">
- <h2><span class="k">S1</span>Last session: session 1, the Crescent Fields <span class="tag draft">Played</span></h2>
+ <h2><span class="k">S1</span>Session 1, the Crescent Fields <span class="tag draft">Played</span></h2>
  <p>The shard teleports them out of the dying Patience and drops them on Saint Vey. The party has three days of walking to do, a town that won't sell to them, and a supplies manager with a secret. It runs about <strong>3½ hours</strong>: waking up (15 min), the walk (45 min), New Bombswick (60–90 min), and the ferry port, which ends in a fight, a getaway or a deal. Free Harbor Tamsin is next session.</p>
 
  <div class="beat" style="--c:var(--ok)">
@@ -1006,7 +1488,7 @@ pre.paste{overflow-x:auto;background:#070918;border:1px solid var(--rule);paddin
    <li><strong>The funny robot man.</strong> CAR-B now fills this slot, so you may not need <b>COURTESY-7</b>: a decommissioned Halvorsen customer-service android working the Tamsin docks for tips. He's stuck in his old script ("Your satisfaction is our currency!") and asks to be paid in five-star reviews. <em>Suggestion:</em> keep him as a mirror of what CAR-B was before he was jailbroken. CAR-B may find that hard to watch.</li>
    <li><strong>Carried over from Saint Vey:</strong> CAR-B wants a berth once they have a ship, Amelda's 30 crates ride the same ferry they do, and somewhere above Saint Vey there's an orb.</li>
   </ul>
-  <p class="dim">Superseded by the full Tamsin plan in <a href="#tonight">Tonight</a>.</p>
+  <p class="dim">Superseded by the full Tamsin plan in <a href="#session2">session 2</a>.</p>
  </div>
  </details>
 </section>
@@ -1910,7 +2392,7 @@ pre.paste{overflow-x:auto;background:#070918;border:1px solid var(--rule);paddin
   const app=o.paid===false?0:typeof o.paid==="number"?o.paid:takeOf(g);
   const bonus=o.bonus===true?(g.bonus?g.bonus[0]:0):typeof o.bonus==="number"?o.bonus:0;
   return{app,bonus,cash:o.cash||0,stars:o.stars||0}}
- const TABS=["overview","journey","arrival","core","city","gigs","people","money","threads"];
+ const TABS=["overview","job","floor","hotel","penthouse","escape","alarm","people","city","gigs","money","threads"];
  let gTag="all",hubBuilt=false;
  const hayG=x=>[x.id,x.g&&x.g.title,x.g&&x.g.client,x.g&&x.g.cat,x.g&&x.g.where,x.g&&x.g.blurb,x.j&&x.j.pitch,...arr(x.j&&x.j.truth),...arr(x.j&&x.j.tags)].filter(Boolean).join(" ").toLowerCase();
  function buildHub(){

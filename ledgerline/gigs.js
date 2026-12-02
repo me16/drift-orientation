@@ -67,7 +67,7 @@ gigs: [
   notes: [
     `Four pieces in one travelling case: a lamp, a vial, a string of beads, and a small bone set in silver. The case is the size of a hymnal and heavier than it looks.`,
     `The current holder is a guest of the Orbital Obituary. He takes his seat at the Requiem Table at 20:00 and doesn't leave it until he has won or lost.`,
-    `The case stays in his suite on the Mausoleum Deck. So does his household. They are armed, and devout.`,
+    `The case stays in his penthouse suite, at the top of the hotel. So does his household. They are armed, and devout.`,
     `On-station work only. No vessels. Nobody harmed who doesn't insist. The Obituary is a free-harbor venue under Council protection.`,
     `Do not open the case. Do not handle the contents.`,
     `Deliver to a locker at the Low Dock tram terminus. The locker code is released once you've boarded the tether.`],

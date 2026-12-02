@@ -190,12 +190,14 @@ window.GM_WIKI = [
 { id: `mr-sallow`, type: `npc`, name: `"Mr. Sallow"`, aka: [`Sallow`], sub: `The buyer · grey coat, perfect manners`, stats: `Spy`, faction: `assay-institute`,
   wants: `The Ash War charts in the nav core.`,
   known: [`Someone at Tamsin is buying old Ash War charts and paying well (general rumor 2).`],
-  body: [`He hired the Grave job through [[marra-tesk]] and told them not to plug the core into anything.`],
+  body: [`He hired the Grave job through [[marra-tesk]] and told them not to plug the core into anything.`, `**Canon (session 3 notes):** he's the buyer for [[pompelius-rex|Cardinal Rex]]'s four relics ([[rex-reliquary]]), and he wants them desperately. *Suggestion:* he's the "verified client" behind [[#tonight/LL-2271|LL-2271]], and he waits at Low Dock for the handoff himself.`],
+  open: [`Why does he want the relics so badly? Options on the GM page (Tonight → The job): proof the Eye is a machine, an errand for the shadow proprietor, or a rival Cardinal behind him.`],
   secrets: [`An [[assay-institute]] handler. He needs the charts to prove the fleets were steered ([[ash-war-steered]]). He's afraid of whatever silenced [[kestrel]].`],
   hooks: [
     `He finds them, politely, at Tamsin. He knows they didn't plug the core in, and he'd like to know how they knew not to.`,
     `He raises the offer when he learns the core was read by an Old Rite gunsmith on Saint Vey, then asks for Sally's name.`,
-    `He disappears, and someone else in a grey coat takes his meetings.`] },
+    `He disappears, and someone else in a grey coat takes his meetings.`,
+    `At the relic handoff he checks the seals first and asks one question: "Did anyone touch them?"`] },
 
 { id: `odile-sancte`, type: `npc`, name: `Precentor Odile Sancte`, sub: `Captain of the Benediction, Wandering Choir`, stats: `Thug (L1) · Bandit Captain (L3)`, faction: `wandering-choir`,
   body: [`Polite, merciless and fair. Her corsair, the [[benediction]], boards singing and takes a tenth.`],
@@ -334,13 +336,15 @@ window.GM_WIKI = [
   body: [`*Suggestion.* Not lost: he's moved in with [[courtesy-7]], who pays him in noodle scraps and logs his purring as five-star reviews. Hisses at V'an's pocket. Purrs at the shard.`],
   hooks: [`The lost-cat gig ([[#tonight/LL-2265|LL-2265]]).`] },
 
-{ id: `pompelius-rex`, type: `npc`, name: `Cardinal Pompelius Rex`, aka: [`Rex`, `the Cardinal`], sub: `A Cardinal of Corinthia at Tamsin for Council week · gambler · the mark in LL-2271`, tag: `canon`, status: `at Tamsin`,
+{ id: `pompelius-rex`, type: `npc`, name: `Cardinal Pompelius Rex`, aka: [`Rex`, `the Cardinal`], sub: `A Cardinal of Corinthia at Tamsin on an unrecorded trip · gambler · the mark in LL-2271`, tag: `canon`, status: `at Tamsin`,
   stats: `Noble. Once a day his ring casts *hold person* (DC 15). He is a coward with a very loud voice.`, where: `orbital-obituary`, faction: `cardinals`,
   wants: `To win at the Requiem Table, once, in front of witnesses. To go home with all four relics.`,
   body: [
     `**Canon (your notes):** a Cardinal who owns a reliquary of four relics ([[rex-reliquary]]) and plays a high-stakes game at the [[orbital-obituary|Orbital Obituary Casino]] while he's at Tamsin. The pinned gig ([[#tonight/LL-2271|LL-2271]]) is to steal the reliquary while he's at the table.`,
-    `*Suggestion:* he's here as the Church's unofficial observer at Council week, which is to say he volunteered. Large, pink, generous with other people's money, and devout in the way of a man who has never once needed to be. He loses steadily and cheerfully, and never before the fourth rite.`,
-    `*Suggestion:* his household is [[severa-dunmore|Lictor-Captain Dunmore]], four Lictors, and [[deacon-quill|Deacon Quill]], keeper of the reliquary. His yacht, the *Gracious Plenty*, is at Low Dock, Dock 1.`],
+    `**Canon (session 3 notes):** under the weak dominion of [[tenth-pontifex|Pontifex X]], the [[cardinals|College of Cardinals]] is semi-anarchic and many Cardinals have grown greedy and slothful. Rex is one: he's fond of carnality and gambling, and he's at the Orbital Obituary on an **unrecorded trip**. His relics are in the penthouse suite ([[catafalque]]), guarded by [[rex-monks|two Monastic Guards]]. The buyer for them is [[mr-sallow|Sallow]].`,
+    `*Suggestion:* because the trip is unrecorded, he can't report the theft without saying where he was. Large, pink, generous with other people's money, and devout in the way of a man who has never once needed to be. He loses steadily and cheerfully, and never before the fourth rite.`,
+    `*Suggestion:* he plays in the high rollers' tier under the dome. His gold sigil for the penthouse lift hangs on a chain at his belt. He orders room service on the hour, and "company" later in the night. His yacht, the *Gracious Plenty*, is at Low Dock, Dock 1.`,
+    `The session 2 plan gave him a household of [[severa-dunmore|Lictor-Captain Dunmore]], four Lictors and [[deacon-quill|Deacon Quill]]. The session 3 plan has two Monastic Guards instead.`],
   secrets: [
     `*Suggestion:* he's one of the few Cardinals who know the Eye is a machine ([[eye-is-a-machine]]). It didn't shake his faith; it relaxed it. He gambles because nothing he does will be judged by anyone who isn't hardware.`,
     `*Suggestion:* he owes the Obituary more than his stipend. [[vesper-lyle]] holds his markers.`],
@@ -349,22 +353,79 @@ window.GM_WIKI = [
     `His yacht at Low Dock, with a bored pilot and a Lictor who misses home.`,
     `Losing, he bets the reliquary at the table.`,
     `If the relics go missing, he posts a recovery gig on Ledgerline at triple the original pay, and the Inquisition posts nothing at all.`,
+    `He invites a charming stranger at his table up to the penthouse.`,
+    `Caught thieves are brought to him in the vestry, and he makes them an offer instead of calling anyone.`,
     `He recognizes something in V'an's face and can't say what. He keeps staring.`] },
 { id: `severa-dunmore`, type: `npc`, name: `Lictor-Captain Severa Dunmore`, sub: `Cardinal Rex's bodyguard`, tag: `draft`, status: `at Tamsin`,
   stats: `Veteran, with a stun halberd. Wears the reliquary bell's alarm on her wrist.`, where: `orbital-obituary`, faction: `cardinals`,
   body: [`*Suggestion.* Grey-haired, patient, and better at her job than her employer deserves. She doesn't gamble, drink or sit down. She walks the Mausoleum Deck corridor every hour and looks in on the case.`],
   secrets: [`*Suggestion:* she knows Rex is a fool and stays because the relics deserve better. Convince her the relics are going somewhere holier and she might look away.`],
+  open: [`The session 3 plan has two Monastic Guards in the penthouse and no Lictors (the trip is unrecorded). Is Dunmore at Tamsin at all? *Suggestion:* leave her out, or keep her as the Church's watcher, sent after Rex.`],
   hooks: [`At the Lamplighter, buying a homesick Lictor a drink, she comes to fetch him.`, `She walks the corridor on the hour, every hour, during the heist.`, `If they're caught, she's the one who remembers their faces.`] },
 { id: `deacon-quill`, type: `npc`, name: `Deacon Absalom Quill`, sub: `Keeper of Cardinal Rex's reliquary`, tag: `draft`, status: `at Tamsin`,
   stats: `Priest. Prefers *sanctuary* and *command* to anything that hurts.`, where: `orbital-obituary`, faction: `reliquarians`,
   body: [`*Suggestion.* Thin, soft-spoken, a Reliquarian by training. He sings to the hymn-lock on the case every hour "to keep it asleep," then drinks. He hears relics the way V'an hears the shard.`],
   secrets: [`*Suggestion:* he can hear the [[platinum-shard]] from 30 ft away, and he'll go looking for the choir that's singing it.`],
+  open: [`The session 3 plan replaces the hymn-lock with a trap (Religion DC 16, Sleight of Hand DC 19) and has no Deacon. *Suggestion:* he stayed aboard the *Gracious Plenty*, or isn't at Tamsin.`],
   hooks: [`His hourly hymn is the lock's key: hear it once and someone can sing it back (Performance DC 15).`, `He drinks. Someone who drinks with him learns the lock.`, `He knows what a jailbroken relic sounds like, and wants to meet whoever is carrying one.`] },
 { id: `vesper-lyle`, type: `npc`, name: `Vesper Lyle`, aka: [`the Undertaker`], sub: `Owner of the Orbital Obituary`, tag: `draft`, status: `at Tamsin`,
   stats: `Noble (Insight +6), with Undertakers (Thugs with stun mauls) on call.`, where: `orbital-obituary`, faction: `council-of-captains`,
   body: [`*Suggestion.* Bought a decommissioned Corinthian funerary station for scrap price thirty years ago and made it the best casino in the Drift. Wears mourning black every day. Sits on the Council of Captains, which is why nobody makes trouble at her tables.`],
   secrets: [`*Suggestion:* she holds Rex's markers. The house doesn't care what leaves a guest's suite; it cares what happens at its tables. For a cut, she'll look the other way, once.`],
-  hooks: [`They ask the owner, boldly, and she answers.`, `She sits on the Council: a friend there, or an enemy.`, `"The house wishes you a good death." She means it kindly.`] },
+  hooks: [`They ask the owner, boldly, and she answers.`, `She sits on the Council: a friend there, or an enemy.`, `"The house wishes you a good death." She means it kindly.`, `At the heist's alarm she offers whoever is in the Cardinal's rooms the service lift home, for a cut or a favor (session 3 plan).`] },
+
+/* ============================ PEOPLE: THE ORBITAL OBITUARY (session 3 plan) ============================ */
+{ id: `ignatius-marrow`, type: `npc`, name: `Ignatius Marrow`, aka: [`the floor manager`], sub: `Floor manager of the Orbital Obituary · knows every face`, tag: `draft`, status: `at Tamsin`,
+  stats: `Spy, with Insight +7 and Perception +6.`, where: `orbital-obituary`, faction: `council-of-captains`,
+  wants: `A quiet floor, happy regulars, and for Vesper Lyle never to look at his books.`,
+  body: [
+    `**Canon (session 3 notes):** the floor manager is the main threat on the casino floor. He knows his staff and the notable gamblers, which is a particular problem in the high rollers' tier.`,
+    `*Suggestion (name and the rest):* tall, bald, in a mourning coat cut better than the guests'. Greets every regular by name and is never wrong. Walks the Gaming Nave all night and goes up to the dome on the hour.`,
+    `*Suggestion, at the table:* a "worker" he doesn't know needs a cover story (Deception DC 16). A gambler claiming to be someone notable needs DC 18. He carries one of the four gold sigils that open the penthouse lift.`],
+  secrets: [`*Suggestion:* he skims the high rollers' comps, and he's terrified of [[vesper-lyle]]. Someone who knows (Insight DC 15) can make him look away, once.`],
+  hooks: [
+    `He walks over to a PC in uniform and asks, pleasantly, which agency sent them.`,
+    `He greets Rex by name at the rope, and the PCs by nothing at all.`,
+    `After the heist he'd rather find the thieves before Vesper finds out how they got past him.`] },
+{ id: `rex-monks`, type: `npc`, name: `Brother Tullus and Brother Amand`, aka: [`the Monastic Guards`, `the monks`], sub: `Cardinal Rex's two Monastic Guards · they guard the relics, not the man`, tag: `draft`, status: `at Tamsin`,
+  stats: `Monastic Guard (on the GM page, Tonight → Penthouse): AC 15, HP 33, two unarmed strikes +5 (1d8+3), Stunning Strike (recharge 5–6, Con DC 12), Deflect, and the Vigil Bead.`, where: `catafalque`, faction: `reliquarians`,
+  wants: `For the relics to go home safe. For the Cardinal to stop.`,
+  body: [
+    `**Canon (session 3 notes):** two Monastic Guards in the penthouse suite. The crew has to take them out without raising the alarm.`,
+    `*Suggestion (names and the rest):* Reliquarians, lent to guard the relics on the road. Under a vow of silence: they never shout. One stands at the lift doors, one kneels at the reliquary's plinth, and they swap on the hour, when they pray for a minute.`,
+    `*Suggestion:* each wears a vigil bead on a cord at his wrist. Pressing it is an action, and it tolls every bell on the station. Grappled, he has to break free first; unconscious, stunned, paralysed or asleep, he can't press it.`],
+  secrets: [
+    `*Suggestion:* they answer to the Pontifex, not to Rex, and they despise what he does in the penthouse. If the relics vanish, they go after them on their own, and they can hear relics singing within 30 ft, the [[platinum-shard]] included.`,
+    `*Suggestion:* if one sees V'an touch a relic and go still, he kneels. He doesn't know why.`],
+  hooks: [
+    `Two silent men in grey carry a case off the Cardinal's yacht and never let go of it (Teo saw them).`,
+    `At the penthouse doors: one monk, one room-service trolley, and a very long look.`,
+    `After the heist: two grey robes in Low Dock, listening at doors.`] },
+{ id: `sexton-garrow`, type: `npc`, name: `Sexton Garrow`, sub: `Head of security at the Orbital Obituary`, tag: `draft`, status: `at Tamsin`,
+  stats: `Veteran, with a stun maul.`, where: `orbital-obituary`, faction: `undertakers`,
+  body: [`*Suggestion.* Runs the [[undertakers]] from a security office under the casino floor, in the Columbarium, in front of a wall of feeds from the marble saints' eyes on the hotel floors. Old, unhurried, and proud that nobody has died on his watch. At the alarm he runs the sweep, floor by floor.`],
+  secrets: [`*Suggestion:* he holds one of the four gold sigils. His office's feeds can be looped for ten minutes (tinker's tools or hacking, DC 14).`],
+  hooks: [`A PC who gets caught is brought to his office for a cup of tea and a long talk.`, `At lockdown, his voice on every wall: "Nobody needs to be hurt tonight."`] },
+{ id: `mother-ossery`, type: `npc`, name: `Mother Ossery`, sub: `Runs the Obituary's laundry`, tag: `draft`, status: `at Tamsin`,
+  stats: `Commoner.`, where: `orbital-obituary`, faction: `undertakers`,
+  body: [`*Suggestion.* Runs the laundry in the Columbarium: steam, pressers, linen carts lined up like coffins at the service lift. Sings over the noise, badly. Sees everything that comes up the tether in a cart.`],
+  secrets: [`*Suggestion:* she can't stand [[ignatius-marrow|the floor manager]]. She'll look away for 100 cr, or for a story about him she can repeat.`],
+  hooks: [`The laundry route up to the hotel goes right past her.`, `The night's linen goes down the tether at 02:00, and she seals the carts.`] },
+
+/* ============================ PLACES: THE ORBITAL OBITUARY (session 3 plan) ============================ */
+{ id: `catafalque`, type: `location`, name: `The Catafalque`, aka: [`the penthouse`, `Rex's penthouse`, `the penthouse suite`], sub: `The penthouse suite on top of the Orbital Obituary · where the reliquary is kept`, tag: `draft`, where: `orbital-obituary`, faction: `council-of-captains`,
+  body: [
+    `**Canon (session 3 notes):** [[pompelius-rex|Rex]]'s relics are kept in his reliquary in the penthouse suite, guarded by [[rex-monks|two Monastic Guards]].`,
+    `*Suggestion (the name and layout):* the station's old high altar, under a glass dome with Tamsin turning overhead, made over in red velvet and gold. A vestibule at the lift, the salon, the bedchamber, and the oratory, a side chapel where [[rex-reliquary|the reliquary]] stands on a consecrated plinth.`,
+    `*Suggestion:* only a gold sigil opens the penthouse lift from the fourth hotel floor. Other ways in: room service, an invitation from Rex, the linen chute from the laundry, or the hull. The linen chute drops straight to the laundry, beside the burial caskets.`],
+  hooks: [
+    `The public deck plan marks it PRIVATE.`,
+    `Rex invites a charming stranger up "for a nightcap."`,
+    `Room service, on the hour.`] },
+{ id: `undertakers`, type: `faction`, name: `The Undertakers`, sub: `Security at the Orbital Obituary`, tag: `draft`, where: `orbital-obituary`, faction: `council-of-captains`,
+  body: [`*Suggestion.* The house's security: black coats, white gloves, stun mauls, and very good manners. Two on each casino floor and hotel lift lobby, a pair on patrol, eight at lockdown. Led by [[sexton-garrow]] from the Columbarium. They take people alive: the house doesn't kill guests, it locks them in the vestry and lets the owner, [[vesper-lyle]], decide.`],
+  hooks: [`Two of them walk a cheat to the Narthex, politely.`, `At the alarm, they come up the service stair two at a time.`] },
+
 
 /* ============================ PEOPLE: SAINT VEY ============================ */
 { id: `car-b`, type: `npc`, name: `CAR-B ν_player`, aka: [`Carby Newplayer`, `Carby`, `CAR-B`, `nu player`], tag: `played`, status: `on Saint Vey · wants to join the crew`,
@@ -460,8 +521,9 @@ window.GM_WIKI = [
     `He knew Vargas, and he'll ask the PCs where Vargas is.`,
     `The Inquisitor who came asking was really looking for him.`] },
 
-{ id: `tenth-pontifex`, type: `npc`, name: `The Tenth Pontifex`, sub: `Ruler of Corinthia, unseen for a year`, where: `seraphis`, faction: `corinthia`,
+{ id: `tenth-pontifex`, type: `npc`, name: `The Tenth Pontifex`, aka: [`Pontifex X`], sub: `Ruler of Corinthia, unseen for a year`, where: `seraphis`, faction: `corinthia`,
   known: [`The Pontifex hasn't been seen in a year. "Deep prayer," they say.`],
+  body: [`**Canon (session 3 notes):** Pontifex X's dominion is weak. The [[cardinals|College of Cardinals]] has gone semi-anarchic under him, and many Cardinals have grown greedy and slothful.`],
   secrets: [`*Draft:* deep prayer is a sealed link with the Eye in the Sanctum. The Eye speaks through him more and more, and the Cardinals who know are afraid of what comes out.`],
   hooks: [
     `A papal decree reaches the Drift in a voice that isn't quite his.`,
@@ -549,7 +611,8 @@ window.GM_WIKI = [
 
 { id: `orbital-obituary`, type: `location`, name: `The Orbital Obituary`, aka: [`the Obituary`, `Orbital Obituary Casino`], sub: `Casino on a tether station above the Spindle`, tag: `canon`, where: `tamsin`, faction: `council-of-captains`,
   body: [
-    `**Canon (your notes):** a high-stakes casino. Cardinal [[pompelius-rex]] plays there during session 2, and that's the heist window ([[#tonight/LL-2271|LL-2271]]).`,
+    `**Canon (your notes):** a high-stakes casino. Cardinal [[pompelius-rex]] plays there on an unrecorded trip, and that's the heist ([[#tonight/LL-2271|LL-2271]], session 3).`,
+    `**Canon (session 3 notes):** many tiers with many layers of security. The base tier is the **casino floor** (social infiltration; the threat is [[ignatius-marrow|the floor manager]], who knows his staff and the notable gamblers). The mid tiers are the **hotel** (the threat is security). On top is the **penthouse** ([[catafalque]]). Ways up from the floor: dress as workers (they'll need badges for the hotel), talk their way into the high rollers' tier, or sneak through the laundry to the hotel elevators.`,
     `*Suggestion:* a decommissioned Corinthian funerary station, where spacers were once given burial by orbit. It hangs on a 9 km tether above the Spindle's crown, reached by a silent lift every 40 minutes (20 cr a head; weapons checked and scanned). Its hull is still carved with the names of ten thousand dead, and the gilt sign over the lift reads THE HOUSE WISHES YOU A GOOD DEATH.`,
     `*Suggestion, decks from the bottom:* the **Narthex** (lift lobby, coat check, the weapons scan). The **Gaming Nave**, a former chapel of rest: tables under stained glass, croupiers in black, "mutes" in veils carrying drinks like pallbearers. **The Requiem Table** under a glass dome at the top of the nave, high stakes only, everyone scanned for relics at the door ("no miracles at the table"). The **Columbarium**, a dark service ring of ash niches behind every deck, with airlocks to the hull. The **Mausoleum Deck** on top: guest suites, each with a viewport on Tamsin.`,
     `Owned by [[vesper-lyle]], the Undertaker. Security are "Undertakers" with stun mauls. In an emergency the station drops its old burial caskets as escape pods.`],
@@ -557,7 +620,8 @@ window.GM_WIKI = [
     `The ticker on Ledgerline: the Requiem Table sits on opening night.`,
     `A Ledgerline ad on the Spindle: "Fortune favors the departed. The Orbital Obituary. Dress for the occasion."`,
     `Ride the tether as tourists and lose 20 cr at the wheel.`,
-    `Its burial caskets are the most ridiculous escape route in the Drift.`] },
+    `Its burial caskets are the most ridiculous escape route in the Drift.`,
+    `Council week temps: the staff entrance is hiring croupiers, waiters and mutes.`] },
 
 /* ============================ LOCATIONS: THE DRIFT ============================ */
 { id: `tamsin`, type: `location`, name: `Free Harbor Tamsin`, sub: `Neutral port in a hollow asteroid (DRF-01) · session 2`, handout: `loc-tamsin`, faction: `council-of-captains`,
@@ -734,8 +798,9 @@ window.GM_WIKI = [
 
 { id: `cardinals`, type: `faction`, name: `College of Cardinals`, sub: `Rules beside the Pontifex`, faction: `corinthia`, where: `seraphis`,
   known: [`Already arguing over the succession. The Cardinals have stopped meeting in full session (general rumor 4).`],
+  body: [`**Canon (session 3 notes):** under the weak dominion of [[tenth-pontifex|Pontifex X]], the College is semi-anarchic. Many Cardinals have grown greedy and slothful; [[pompelius-rex|Rex]] is one.`],
   secrets: [`*Draft:* they've stopped meeting because some know the Eye is a machine and some don't.`],
-  hooks: [`[[pompelius-rex|Cardinal Pompelius Rex]] is at Tamsin for Council week, gambling, with four relics in his suite.`, `A Cardinal who knows hires deniable help. A Cardinal who doesn't know hires help to find out what the others are hiding.`] },
+  hooks: [`[[pompelius-rex|Cardinal Pompelius Rex]] is at Tamsin on an unrecorded trip, gambling, with four relics in his penthouse.`, `A Cardinal who knows hires deniable help. A Cardinal who doesn't know hires help to find out what the others are hiding.`] },
 
 { id: `inquisition`, type: `faction`, name: `The Inquisitorial Order`, aka: [`Inquisition`, `Inquisitors`], sub: `Enforces doctrine and guards the border`, faction: `corinthia`, where: `vigils-reach`,
   body: [`Holds [[vigils-reach]]. Buys skimmed STR ore from [[amelda]] through a Psalter address. Watches the Order of the Open Eye.`],
@@ -752,7 +817,7 @@ window.GM_WIKI = [
 
 { id: `reliquarians`, type: `faction`, name: `The Reliquarians`, sub: `Dig, bless and guard relics`, faction: `corinthia`, where: `reliquary-fields`,
   known: [`Answer only to the Pontifex.`],
-  hooks: [`They want the [[platinum-shard]] back, and they know exactly which dig site it came from.`] },
+  hooks: [`They want the [[platinum-shard]] back, and they know exactly which dig site it came from.`, `Two of them guard Cardinal Rex's relics in silence ([[rex-monks]]).`] },
 
 { id: `open-eye`, type: `faction`, name: `The Order of the Open Eye`, sub: `Scholar-monks who study the Throne`, faction: `corinthia`, where: `cloister-moons`,
   secrets: [`*Draft:* some already suspect the Eye is a machine, and the Inquisition watches them for it. An Open Eye monk's heretical notes are a reveal path.`],
@@ -1013,7 +1078,8 @@ window.GM_WIKI = [
   known: [`On Ledgerline: four heirlooms in one travelling case, a lamp, a vial, a string of beads and a small bone in silver. "Do not open the case. Do not handle the contents."`],
   body: [
     `**Canon (your notes):** [[pompelius-rex]]'s reliquary is home to four different relics. **If V'an touches a relic, he's pulled into a vision of the Eye and hears the word "Pontifex."**`,
-    `*Suggestion, the case:* black lacquer and silver, the size of a hymnal, heavier than it looks, under a glass bell wired to [[severa-dunmore]]'s wrist. It's a hymn-lock: it opens to a sung phrase, which [[deacon-quill]] sings to it every hour. Bypass kit DC 18, or sing the phrase back (Performance DC 15).`,
+    `**Canon (session 3 notes):** it's kept in the penthouse suite ([[catafalque]]) and **it's trapped**. Without a DC 16 Religion check they can't identify the trap, and without a DC 19 Sleight of Hand check they can't disarm it. Moving the relics or the reliquary sets off the alarm. The buyer is [[mr-sallow|Sallow]].`,
+    `*Suggestion, the case and the trap:* black lacquer and silver, the size of a hymnal, heavier than it looks, on a consecrated stone plinth. The trap is a Reliquarian vigil-ward: the plinth listens to the relics, and if the case lifts or a relic leaves its niche, every bell on the station tolls. Disarmed, the case lifts off in silence, still shut. (This replaces the session 2 plan's hymn-lock and glass bell.)`,
     `*Suggestion, the four relics* (fence prices; the Church would pay far more to get them back quietly):`,
     `**The Vigil Lamp.** A brass votive lamp whose flame never goes out and always leans toward the Lantern. A compass for the one place nobody may go. *Continual flame*, always. About 3,000 cr.`,
     `**The Tongue of Saint Cassia.** A silver tongue in a crystal vial. Once a day, the holder can cast *zone of truth* (DC 13). About 4,000 cr.`,
@@ -1023,7 +1089,7 @@ window.GM_WIKI = [
     `**Canon:** the [[van-artifact|artifact]]'s last bearer was the Ninth Pontifex, and his memories are buried in V'an's head. The relics are the Eye's hardware ([[eye-is-a-machine]], Draft), so when V'an touches one, the Eye sees who's behind him.`,
     `*Suggestion:* each touch makes the next vision shorter and the memory clearer. The Rosary is the one that could bring a whole memory back.`],
   hooks: [
-    `The pinned gig ([[#tonight/LL-2271|LL-2271]]).`,
+    `The pinned gig ([[#tonight/LL-2271|LL-2271]]), the heist in session 3.`,
     `The [[platinum-shard]] sings within 30 ft of it.`,
     `Kept, the Vigil Lamp is a compass to the Lantern. Somebody will want that more than the PCs do.`,
     `Rex bets the case at the Requiem Table when he's losing.`] },
