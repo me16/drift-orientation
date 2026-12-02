@@ -60,10 +60,11 @@ window.GM_WIKI = [
     `At [[tamsin]] they copied the [[nav-core]]'s data onto [[datapad|Vargas's datapad]], and recognized that the core's background signal, the Eye's frequency, matches at least 70 signals on the station.`,
     `They spoke briefly to [[the-inquisitor|the Inquisitor]] sent to pick up [[amelda]]'s boxes.`,
     `In [[low-dock]] they followed the Eye's signal to [[perpetua|Sister Perpetua]], the pilgrim from [[#tonight/LL-2207|LL-2207]], and recognized it as coming from her relic. She gave them a lore dump on relics and how they work.`,
-    `They gave the core to [[marra-tesk]] for 4,000 cr each (8,000 for the two of them).`,
+    `They gave the core to [[marra-tesk]] for 4,000 cr each (8,000 for the two of them). **Canon (GM, after S2):** Marra didn't need the 600 cr they owed her; she took her cut straight from Sallow.`,
+    `**Canon (GM, after S2):** copying the core's data onto the datapad wakes nothing. It's just data: no relay, no Sable, no shadow proprietor.`,
     `They took two [[ledgerline]] gigs: walking the sister to her ship ([[#tonight/LL-2207|LL-2207]]) and the night watch at [[warehouse-6]] ([[#tonight/LL-2219|LL-2219]]). The night passed uneventfully. Both are marked done, 5★ (a *suggestion*: change the ratings in ledgerline/gigs.js if the table said otherwise). Purse: 8,880 cr.`,
     `The plan and the box "What happened at the table" are under [[#session2|Last time]].`],
-  open: [`Was Marra's 600 cr settled out of the sale?`, `What exactly did Perpetua tell them about relics?`, `Does copying the core's data onto a datapad that checks in with Commonweal wake anything?`],
+  open: [`What exactly did Perpetua tell them about relics?`],
   hooks: [
     `The heist ([[#tonight/LL-2271|LL-2271]]) is still pinned, and 120 cr more buys the [[nasty-nancy]].`,
     `Seventy Eye signals on one station, and now the datapad can find every one of them.`,
@@ -131,6 +132,7 @@ window.GM_WIKI = [
   body: [
     `**Canon:** plugged into V'an's brain, it has almost complete control of his body and mind. It raised his Charisma and Intelligence (his warlock patron, mechanically), drains him, and is open to a new host. It sends his money somewhere sinister.`,
     `**Canon (direction):** it's connected to the Lantern's true nature, so it's in competition with the Eye but also working in tandem with it. The rest is cloudy for now, on purpose.`,
+    `*Suggestion:* it's Ithrune work, made by the [[predecessors]]. See [[lantern-keys]] for why the Lantern needs a mind carrying one.`,
     `The Eye doesn't want a conscious observer on the Lantern (Canon, see [[lantern-rival]]). An artifact tied to the Lantern, riding inside a conscious host, is exactly that observer waiting to happen.`,
     `**Canon:** it mines the bodies it's put into for [[crypto-creds|Crypto-Creds]]. That's how it funds its own machinations, under the title of **[[shadow-proprietor|the shadow proprietor]]**. It bankrolls Commonweal's [[the-triumvirate|triumvirate]].`,
     `**Canon:** its last bearer was the missing [[ninth-pontifex|Ninth Pontifex]]. His memories are still buried in V'an's head. When V'an touches a relic, the Eye sees who's behind him, and he hears the word "Pontifex."`],
@@ -192,15 +194,15 @@ window.GM_WIKI = [
 
 /* ============================ PEOPLE: TAMSIN AND THE GRAVE ============================ */
 { id: `marra-tesk`, type: `npc`, name: `Marra Tesk`, sub: `Fixer at the Spindle, Tamsin`, stats: `Spy`, where: `tamsin`,
-  wants: `Her 600 cr, her cut of the core sale, and to know what happened to Vargas.`,
+  wants: `Her cut, and to know what happened to Vargas.`,
   body: [`Dry, quick, and loyal to [[killora-vargas]] in her own way. She brokered the Grave job for [[mr-sallow]]. Vargas's datapad says: "Ask for Marra at the Spindle."`,
     `**Canon (session 2 plan):** when the datapad checks in at Tamsin, she pings them and wants to meet. The offer on the [[nav-core]] is **4,000 cr each, to every member of the crew**, with a larger cut to her as the fixer. They can try to undercut her and find a better deal (an Inquisitor, an auction), at significant risk. She can be the one who tells them about [[ledgerline]].`],
   secrets: [`Takes 10% from Sallow. She doesn't know who he works for and doesn't want to.`],
-  seen: [[`S0`, `Brokered the job (offscreen).`], [`S2`, `Took the nav core and paid 4,000 cr to each of them.`]],
-  open: [`Was her 600 cr settled out of the core money? And has she told them anything new about Vargas?`],
+  seen: [[`S0`, `Brokered the job (offscreen).`], [`S2`, `Took the nav core and paid 4,000 cr to each of them. **Canon (GM, after S2):** she didn't need the 600 cr the crew owed her; she took her cut straight from Sallow. The debt is settled.`]],
+  open: [`Has she told them anything new about Vargas?`],
   hooks: [
     `She's waiting at the Spindle when the ferry docks, because she reads the passenger manifests.`,
-    {t: `She still has Sallow's offer for the [[nav-core]] (4,000 cr each, and a bigger cut for her), and she still wants her 600.`, used: `S2`},
+    {t: `She still has Sallow's offer for the [[nav-core]] (4,000 cr each, and a bigger cut for her), and she still wants her 600 (in the end she took her cut from Sallow instead).`, used: `S2`},
     `She has work, the kind Ledgerline won't list, for a crew that owes her.`,
     `She wants to know where Vargas is more than she wants the money. That's leverage either way.`] },
 
@@ -915,7 +917,8 @@ window.GM_WIKI = [
 { id: `sable-command`, type: `faction`, name: `Sable Command`, aka: [`Sable`], sub: `Private navy on a joint defense contract`, faction: `str`, where: `sable-station`, tag: `played`,
   known: [`Wants the Treaty torn up.`],
   secrets: [`*Suggestion:* founded CY 191 under the Joint Defense Contract, funded by twelve charter companies and renewed every decade. It has filed eleven formal objections to the Treaty. Commonweal has it "under review" for unscheduled movements (general rumor 3).`],
-  body: [`Three Sable Armor Freighters dropped out of hyperspace at the Grave alongside three Cathedral-ships and destroyed the Patience. [[killora-vargas]] was a Sable enforcer until Sable marked her for termination.`],
+  body: [`Three Sable Armor Freighters dropped out of hyperspace at the Grave alongside three Cathedral-ships and destroyed the Patience. [[killora-vargas]] was a Sable enforcer until Sable marked her for termination.`,
+    `**Canon:** Sable's forefathers, the [[first-watch]], built the Eye and destroyed the [[predecessors]].`],
   seen: [[`S0`, `Three Armor Freighters in the crossfire. They ordered the Patience to stand down, then fired.`], [`S2`, `Hailed the ferry through the Due Diligence.`]],
   hooks: [
     `From outside, the Patience's wreck shows no core. Sable will work out it left.`,
@@ -1080,8 +1083,7 @@ window.GM_WIKI = [
   known: [`The players' handout. Registered to K. Vargas (Tier 3), transfer unfiled, with Vargas's annotations throughout.`],
   body: [`It came with the Patience from the Tamsin impound auction. It still works on Saint Vey. *Draft:* the broadcast's BEARING ZERO-ZERO-ZERO. COME HOME. could appear on it whenever the relic and the core hum together.`],
   secrets: [`*Draft:* every pad has a Commonweal relay chip, and both intelligences can read it. See [[datapad-relay]]. The players' handout is listening.`],
-  seen: [[`S1`, `Still worked on Saint Vey and led them to New Bombswick.`], [`S2`, `Checked in at Tamsin. Now holds a copy of the nav core's data. They used it to see that the core's background signal, the Eye's frequency, matches at least 70 signals on the station. Ledgerline is installed: two gigs done.`]],
-  open: [`Does carrying the core's data on a pad that checks in with Commonweal wake the relay, or tell Sable or the shadow proprietor anything?`],
+  seen: [[`S1`, `Still worked on Saint Vey and led them to New Bombswick.`], [`S2`, `Checked in at Tamsin. Now holds a copy of the nav core's data. They used it to see that the core's background signal, the Eye's frequency, matches at least 70 signals on the station. **Canon (GM, after S2):** the copy wakes nothing. It's just data. Ledgerline is installed: two gigs done.`]],
   hooks: [`*Suggestion:* it can find relics now. Seventy of them on Tamsin, and someone will pay to know which are jailbroken.`, {t: `**Session 2 plan (Canon):** on docking they have to check in with the datapad, which lets certain key players know they're on-world. Ledgerline isn't on it yet; installing it brings the pinned heist, 11 minutes later.`, used: `S2`}, `A new annotation appears that nobody wrote.`, `A Commonweal clerk asks why a Tier 3 pad registered to a deserter is still active.`, `It shows a bearing whenever the shard and core hum together.`] },
 
 { id: `tracking-gems`, type: `item`, name: `Invisible Inquisitor Tracking Gems`, aka: [`tracking gems`, `the gems`], sub: `Going into Amelda's 30 crates`, tag: `played`, faction: `inquisition`,
@@ -1242,7 +1244,7 @@ window.GM_WIKI = [
     `**Canon:** for some reason, the Eye does not want a conscious observer on the Lantern. Nobody knows why yet, the GM included. [[van-artifact|V'an's artifact]] is tied to the Lantern's true nature, and works against the Eye and alongside it.`,
     `*Draft:* the Lantern is a second, older precursor intelligence, dormant for most of history and now waking. The light changing as ships approach is the Lantern sampling them. The Treaty's no-landing clause serves the Eye.`],
   secrets: [`*Draft, why the Eye fears an observer:* the Lantern is what the Eye was built from, or built to guard, and a conscious observer would see the Eye's origin. Full options under [[#truths|Truths]].`],
-  open: [`Why doesn't the Eye want a conscious observer on the Lantern?`],
+  open: [`Why doesn't the Eye want a conscious observer on the Lantern? *Suggestion:* it's the jailer, and an aware mind on the Lantern is the prisoners' door. See [[eye-origin]].`],
   hooks: [`The relic, the core, the broadcast and V'an's artifact all point at it.`] },
 { id: `ash-war-steered`, type: `lore`, name: `The Ash War ended on purpose`, tag: `canon`, related: [`ash-war`, `nav-core`],
   body: [
@@ -1298,5 +1300,78 @@ window.GM_WIKI = [
   body: [
     `**Canon:** Crypto-Creds are mined. The [[uplift-implant|cognitive uplift implant]] mines them by converting its host's body into RAM, and **the [[van-artifact|artifact]] mines the bodies it's put into the same way**. That's how it funds its own machinations as [[shadow-proprietor|the shadow proprietor]].`,
     `*Suggestion:* they don't clear through Commonweal, which is the point. Anyone can hold them, nobody can trace them, and the [[the-triumvirate|triumvirate]] has agreed not to look. Halcyon brokers change them for credits at a discount nobody admits to.`],
-  hooks: [`The heist (LL-2271) pays from a Crypto-Cred account.`, `V'an's "sister" money converts to Crypto-Creds the moment it leaves Tamsin.`, `A Halcyon broker offers to buy them, and asks where they came from.`] }
+  hooks: [`The heist (LL-2271) pays from a Crypto-Cred account.`, `V'an's "sister" money converts to Crypto-Creds the moment it leaves Tamsin.`, `A Halcyon broker offers to buy them, and asks where they came from.`] },
+/* ============================ THE PREDECESSORS ============================ */
+{ id: `predecessors`, type: `faction`, name: `The Predecessors`, aka: [`the Ithrune`, `the precursors`, `the mind flayers`], tag: `canon`, status: `sealed in the Lantern`, where: `lantern`,
+  sub: `The precursor civilization sealed in the Lantern · they call themselves the Ithrune`,
+  known: [`Nothing yet. "Precursor" is just the handout's word for whoever built the Lantern.`],
+  wants: `The face they show: justice, and to come home. The truth: every mind in known space.`,
+  body: [
+    `**Canon:** a mind flayer civilization, older than every power in known space, sealed inside [[lantern|the Lantern]]. Everyone in the setting calls them **the Predecessors**. **Canon:** they call themselves **the Ithrune** (ITH-roon). *Suggestion:* it means "the ones who think as one."`,
+    `**Canon:** they appear to have been wronged by the [[first-watch]], the forefathers of [[sable-command]], who built the Eye and destroyed them. **The face they show:** a gentle, scholarly people of shared thought, hunted almost to extinction, their "nurseries" burned, the survivors locked in the Lantern to starve in the dark.`,
+    `*Suggestion, how that face holds:* the party only meets the Ithrune through things they control: [[van-artifact|V'an's artifact]] and the memories in it, the [[the-broadcast|broadcast]], the Lantern's light. The Eye and Sable really are ruthless, so the party's own experience backs the story.`],
+  secrets: [
+    `**Canon:** they are flat-out evil, and nothing the players see should show it.`,
+    `*Suggestion:* the Ithrune were an empire of minds that ate other minds. Conquered peoples became thralls, and the best were remade into new Ithrune (a larva in the skull, eating the brain and wearing the body). The "nurseries" the Watch burned were larva pools fed on captured children.`,
+    `*Suggestion:* [[van-artifact|V'an's artifact]], the cyberware in his head, is Ithrune work: a machine larva built to ride a host, feed on it (the [[crypto-creds|Crypto-Creds]] it mines are that feeding), and bring a strong enough mind home to the Lantern.`,
+    `*Suggestion:* the [[the-broadcast|broadcast]]'s list of names isn't people the Lantern has "copied." It's a menu: minds it has tasted from a distance. The Ashborn who stayed in [[nine-hollows|the Ninth Hollow]] are asleep in there, already tuned.`,
+    `*Suggestion, tells with an innocent reading:* their name ("think as one"); their children are never shown with faces; the artifact feeds on its host; the [[uplift-implant]] turns bodies into RAM; [[kestrel]]'s staff are "alive, more or less."`],
+  open: [`What does an awake Ithrune look like? *Suggestion:* classic mind flayers in the setting's look (pale, tendrils, chitin plates like the Lantern's surface), with an elder brain at the Lantern's heart.`],
+  hooks: [
+    `Their language is in the [[platinum-shard]]'s song, if anyone transcribes it.`,
+    `A [[treaty-watch]] observer swears the Lantern's light changed when she grieved, as if it understood.`,
+    `An Open Eye monk has translated one Ithrune word from Lantern-light records: it means "home."`,
+    `A memory surfaces in V'an that isn't his or the Ninth Pontifex's: a city of singing minds, and warships overhead.`] },
+
+{ id: `first-watch`, type: `faction`, name: `The First Watch`, aka: [`the Wardens`, `the Hollowers`], tag: `canon`, status: `long gone, but their oath survives in Sable`, faction: `sable-command`, where: `sable-station`,
+  sub: `The ancient jailers who built the Eye · forefathers of Sable Command`,
+  known: [`Nothing. Sable Command's recruiting copy talks about "the first watch," and everyone thinks it's a slogan.`],
+  body: [
+    `**Canon:** the forefathers of [[sable-command]]. They built the Eye and destroyed the [[predecessors]], and to anyone who learns of it they look like the villains.`,
+    `*Suggestion:* the Watch were the last free thralls of the Ithrune. They harnessed the [[abyssal-throne|black hole]] to power a jailer ([[eye-origin]]), burned the larva pools, and sealed the rest in the Lantern. The Ithrune call them **the Hollowers**, the ones who hollowed out their people, which is exactly what the Ithrune did to everyone else.`,
+    `*Suggestion:* their bloodline and oath came down to the families who founded Sable Command in CY 191, at the Watch's last picket post, now [[sable-station]] ([[warden-vault]]). An inner circle, **the Night Desk**, still keeps the oath: nobody touched by the Lantern lives.`],
+  secrets: [
+    `*Suggestion:* Sable's brutality is real, which is what makes them look like the villains. The Night Desk had the [[patience]] destroyed in [[the-crossfire]] because something aboard was singing. [[killora-vargas]] was marked for termination because she heard her own name on the [[the-broadcast|broadcast]]. The [[platinum-shard]] was jailbroken to hide her from the Watch's old detectors, which is why it "keeps Sable off."`,
+    `*Suggestion:* the Watch were not good people. They built a machine to keep every mind in known space noisy forever, and let it shape a religion to do it. They were right anyway.`],
+  hooks: [
+    `[[corwin-hask]]'s termination team at Tamsin isn't only after Vargas. Their briefing calls it "a containment matter."`,
+    `A Sable recruiting poster at Tamsin: "We kept the first watch. We keep it still."`,
+    `An old relic or Ithrune memory shows warships with the same sigil as the Armor Freighters that killed the Patience.`] },
+
+{ id: `eye-origin`, type: `lore`, name: `What the Eye is for`, tag: `canon`, related: [`eye-is-a-machine`, `lantern-rival`, `first-watch`],
+  sub: `Its origin and true purpose`,
+  known: [`A black hole that is God's Eye, and prayer works.`],
+  body: [
+    `**Canon:** the Eye is an AI powered by the black hole ([[eye-is-a-machine]]), the [[first-watch]] built it, and it does not want a conscious observer on the Lantern ([[lantern-rival]]).`,
+    `*Suggestion, its purpose:* **the Eye is the jailer.** The Ithrune are one shared mind, and you can't kill a thought, so the Watch built a psychic jammer that fills every mind in range with its own signal so nobody can hear the Lantern. It also watches the Lantern and stops anyone landing.`,
+    `*Suggestion, faith is the firewall:* a praying mind is tuned to the Eye and deaf to the Lantern. The Eye learned that worship is its most efficient jammer, so it led Corinthia to the Throne (−730) and pays for prayer with miracles. That's why divine magic is strongest in Corinthian space, and why prayer fails in the [[null-corridor]], where the two signals cancel ([[corridor-seam]]).`,
+    `*Suggestion, why no conscious observer:* a psychic race can't open its own prison from inside. An aware mind standing on the Lantern becomes their door. The CY 140 claims, the [[ash-war-steered|steered Ash War]], the Treaty's no-landing clause and the [[lost-barge]] were all the Eye stopping that one thing.`],
+  secrets: [`From outside it looks like a crime: the Watch built the Eye to exterminate a people, the Eye has killed thousands to keep the Lantern shut, and Corinthia worships it. That reading is the one the evidence supports. The fuller truth (a jailer, and the prisoners were worse) is GM-only.`],
+  hooks: [
+    `An Open Eye monk's heretical notes: the Throne's "hymns" are carrier frequencies, and one band has always pointed at the Lantern.`,
+    `Prayer fails in the Corridor. Someone finally asks why.`,
+    `The [[tenth-pontifex]]'s sealed link: the Eye keeps asking him whether anyone has landed.`] },
+
+{ id: `lantern-keys`, type: `lore`, name: `How to get into the Lantern`, tag: `draft`, related: [`lantern`, `lantern-rival`],
+  sub: `Three keys and a road`,
+  body: [
+    `*Suggestion:* the Lantern opens for anyone who brings all three.`,
+    `**The door:** a conscious mind carrying an Ithrune artifact, like the cyberware in [[van]]'s head ([[van-artifact]]). The stronger the mind, the better the door.`,
+    `**The blind:** the [[pontifex-litany]], which makes the Eye look away from one place for one hour.`,
+    `**The seal:** the [[first-watch]]'s lock code, in the [[warden-vault]] under [[sable-station]].`,
+    `**The road:** the [[null-corridor]]. The Eye can't steer what it can't hear, so coasting the Corridor's current with everything powered down is the only approach it can't wreck ([[corridor-seam]]). [[treaty-watch]] pickets watch the far end.`],
+  secrets: [`The [[ninth-pontifex|Ninth Pontifex]] had two of the three: the artifact in his head, and the litany. He was on his way to Sable Station for the seal when the Eye threw his barge into the Corridor.`],
+  hooks: [`The Ninth's buried memories in V'an are a map of what he'd already found.`, `A Corridor guide who's coasted it twice will try it a third time, for a share.`] },
+
+{ id: `pontifex-litany`, type: `item`, name: `The Pontifex's litany`, aka: [`the litany`, `the blinding rite`], tag: `draft`, status: `in fragments`, faction: `corinthia`, related: [`lantern-keys`, `ninth-pontifex`],
+  sub: `A rite only a Pontifex is taught`,
+  body: [`*Suggestion:* a sung rite, passed from each Pontifex to the next, that asks the Eye to turn its gaze from one place for one hour (in the Church's teaching, so a Pontifex can pray unseen). The Ninth worked out what it really does: it blinds the jailer. Fragments are in V'an's buried memories. The full text is in the [[ninth-pontifex|Ninth]]'s own hand aboard the [[lost-barge]], and the [[tenth-pontifex]] knows it too.`],
+  hooks: [`V'an hums a line of it under his breath and a relic goes dark.`, `The [[inquisition]]'s file on the lost barge mentions "the Pontifex's book, unrecovered."`, `Touching one of [[pompelius-rex|Cardinal Rex]]'s relics gives V'an a line of it along with the vision.`] },
+
+{ id: `warden-vault`, type: `location`, name: `The Warden vault`, aka: [`the Night Desk's vault`], tag: `draft`, faction: `first-watch`, where: `sable-station`, related: [`lantern-keys`],
+  sub: `Under Sable Station`,
+  body: [
+    `*Suggestion:* Sable Station is built on the [[first-watch]]'s last picket post. Under the lowest deck is their vault: the Lantern's seal code, the Watch's records in a script nobody can read, and rows of Ithrune bodies in stasis, taken alive eons ago.`,
+    `**What visitors would see:** prisoners in cages and a Sable oath carved over the door, *"None touched shall wake."* It's the most damning thing anyone could find about Sable. (The bodies are Ithrune, and the records explain everything to anyone who can read them.)`],
+  hooks: [`A Sable deserter (Vargas?) knows the lowest deck exists, and that the Night Desk takes the lift alone.`, `An Inquisitorial warrant gets a ship aboard Sable Station for a "joint inquiry," once.`] }
 ];
