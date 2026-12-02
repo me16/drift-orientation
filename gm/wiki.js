@@ -97,7 +97,7 @@ window.GM_WIKI = [
   known: [`V'an knows (or believes): he worked the lowest jobs on Meridian Prime for the corpo class, shoveling coal and cleaning bathrooms. His memory has big gaps. His sister is sick, so he takes merc work and sends the money home for her treatment. He's reckless and self-destructive.`],
   body: [
     `**Backstory (the GM's, Canon).** A laborer from [[meridian]] turned mercenary. He hears the [[platinum-shard]]'s song, and the same melody hums in the [[nav-core]]. If he hums it back, the core's display flickers.`,
-    `See [[van-artifact]] for what's really running him.`],
+    `See [[van-artifact]] for what's really running him: **Canon:** the artifact in his head is the true personality running his body, and it is [[shadow-proprietor|the shadow proprietor]].`],
   secrets: [
     `**Canon:** an artifact plugged into his brain and took almost complete control of his body and mind. It can't change his base stats, but it raised his Charisma and Intelligence a lot. V'an is a hollow shell of the man he may have been, and it's unclear whether he knows.`,
     `**Canon:** the artifact is draining him, and it's open to finding another host.`,
@@ -130,7 +130,7 @@ window.GM_WIKI = [
   sub: `The thing in V'an's head`,
   known: [`Nothing. V'an is a merc with a sick sister and some memory gaps.`],
   body: [
-    `**Canon:** plugged into V'an's brain, it has almost complete control of his body and mind. It raised his Charisma and Intelligence (his warlock patron, mechanically), drains him, and is open to a new host. It sends his money somewhere sinister.`,
+    `**Canon:** the artifact is the **true personality running V'an's body**, and it is **[[shadow-proprietor|the shadow proprietor]]**. Plugged into V'an's brain, it has almost complete control of his body and mind. It raised his Charisma and Intelligence (his warlock patron, mechanically), drains him, and is open to a new host. It sends his money somewhere sinister.`,
     `**Canon (direction):** it's connected to the Lantern's true nature, so it's in competition with the Eye but also working in tandem with it. The rest is cloudy for now, on purpose.`,
     `*Suggestion:* it's Ithrune work, made by the [[predecessors]]. See [[lantern-keys]] for why the Lantern needs a mind carrying one.`,
     `The Eye doesn't want a conscious observer on the Lantern (Canon, see [[lantern-rival]]). An artifact tied to the Lantern, riding inside a conscious host, is exactly that observer waiting to happen.`,
@@ -141,7 +141,7 @@ window.GM_WIKI = [
     `*Draft:* rivals that need each other. Each sabotages the other only up to a point, like two heirs to one throne.`,
     `*Draft:* the relic sang to it, and it answered. Whatever it is, it speaks the Eye's language.`],
   seen: [[`S0`, `Let V'an hear Vargas's relic singing. Nobody else in the bay did.`], [`S2`, `Beckoned V'an toward the Lantern during the pass, as planned.`]],
-  open: [`What is it, who made it, and what does it want on the Lantern? (Deliberately open.)`, `How did it get from the Ninth Pontifex to V'an, and what happened to the Ninth when it left?`],
+  open: [`Who made it, and what does it want on the Lantern? (Deliberately open. *Draft:* Ithrune work, bringing a mind home; see [[predecessors]].)`, `How did it get from the Ninth Pontifex to V'an, and what happened to the Ninth when it left?`],
   hooks: [
     `The money trail, through Commonweal.`,
     `It tries to change hosts, to a relic, to CAR-B, or to Rusty.`,
@@ -1241,10 +1241,8 @@ window.GM_WIKI = [
 { id: `lantern-rival`, type: `lore`, name: `The Lantern is the Eye's rival`, tag: `canon`, related: [`lantern`, `van-artifact`],
   known: [`A precursor structure nobody can enter.`],
   body: [
-    `**Canon:** for some reason, the Eye does not want a conscious observer on the Lantern. Nobody knows why yet, the GM included. [[van-artifact|V'an's artifact]] is tied to the Lantern's true nature, and works against the Eye and alongside it.`,
-    `*Draft:* the Lantern is a second, older precursor intelligence, dormant for most of history and now waking. The light changing as ships approach is the Lantern sampling them. The Treaty's no-landing clause serves the Eye.`],
-  secrets: [`*Draft, why the Eye fears an observer:* the Lantern is what the Eye was built from, or built to guard, and a conscious observer would see the Eye's origin. Full options under [[#truths|Truths]].`],
-  open: [`Why doesn't the Eye want a conscious observer on the Lantern? *Suggestion:* it's the jailer, and an aware mind on the Lantern is the prisoners' door. See [[eye-origin]].`],
+    `**Canon:** the Eye does not want a conscious observer on the Lantern, because it's the jailer ([[eye-origin]]): an aware mind on the Lantern would be the Ithrune's door. [[van-artifact|V'an's artifact]] is tied to the Lantern's true nature, and works against the Eye and alongside it.`,
+    `**Canon:** the Lantern holds the [[predecessors|Ithrune]]. *Draft:* the light changing as ships approach is them sampling the minds aboard. The Treaty's no-landing clause serves the Eye.`],
   hooks: [`The relic, the core, the broadcast and V'an's artifact all point at it.`] },
 { id: `ash-war-steered`, type: `lore`, name: `The Ash War ended on purpose`, tag: `canon`, related: [`ash-war`, `nav-core`],
   body: [
@@ -1271,9 +1269,10 @@ window.GM_WIKI = [
     `One of the three has started looking anyway, and needs deniable spacers to find out what.`,
     `The PCs' nav core is exactly the kind of thing they're paid to ignore. Someone makes sure they keep ignoring it.`,
     `A Halcyon broker with a grudge sells a filing with three signatures on it.`] },
-{ id: `shadow-proprietor`, type: `npc`, name: `The shadow proprietor`, sub: `Bankrolls the triumvirate that owns Commonweal · it's V'an's artifact`, tag: `canon`, status: `inside V'an`,
+{ id: `shadow-proprietor`, type: `npc`, name: `The shadow proprietor`, sub: `Bankrolls the triumvirate that owns Commonweal · the artifact running V'an's body`, tag: `canon`, status: `inside V'an`,
   body: [`**Canon:** the money behind Commonweal's owners. In exchange, the [[the-triumvirate|triumvirate]] doesn't look at some things. That's all anyone knows, and very few know that much.`,
-    `**Canon (session 2 plan):** the shadow proprietor is **[[van-artifact|V'an's artifact]]**. It mines the bodies it's put into for [[crypto-creds|Crypto-Creds]], and that's how it funds its own machinations under that title.`],
+    `**Canon:** the shadow proprietor is **[[van-artifact|V'an's artifact]]**, the true personality running V'an's body. When the table deals with "V'an," they're dealing with the proprietor.`,
+    `**Canon (session 2 plan):** it It mines the bodies it's put into for [[crypto-creds|Crypto-Creds]], and that's how it funds its own machinations under that title.`],
   secrets: [`*Suggestion:* the things the triumvirate doesn't look at are the things the artifact needs unseen: the Crypto-Cred stream, the [[uplift-implant]] trials, V'an's "sister" payments, and whoever posts gigs "matched to" V'an's profile.`],
   open: [`Do the triumvirate know what they answer to? (Probably not: they know an account, not a mind.)`],
   hooks: [
@@ -1343,9 +1342,9 @@ window.GM_WIKI = [
   known: [`A black hole that is God's Eye, and prayer works.`],
   body: [
     `**Canon:** the Eye is an AI powered by the black hole ([[eye-is-a-machine]]), the [[first-watch]] built it, and it does not want a conscious observer on the Lantern ([[lantern-rival]]).`,
-    `*Suggestion, its purpose:* **the Eye is the jailer.** The Ithrune are one shared mind, and you can't kill a thought, so the Watch built a psychic jammer that fills every mind in range with its own signal so nobody can hear the Lantern. It also watches the Lantern and stops anyone landing.`,
-    `*Suggestion, faith is the firewall:* a praying mind is tuned to the Eye and deaf to the Lantern. The Eye learned that worship is its most efficient jammer, so it led Corinthia to the Throne (−730) and pays for prayer with miracles. That's why divine magic is strongest in Corinthian space, and why prayer fails in the [[null-corridor]], where the two signals cancel ([[corridor-seam]]).`,
-    `*Suggestion, why no conscious observer:* a psychic race can't open its own prison from inside. An aware mind standing on the Lantern becomes their door. The CY 140 claims, the [[ash-war-steered|steered Ash War]], the Treaty's no-landing clause and the [[lost-barge]] were all the Eye stopping that one thing.`],
+    `**Canon, its purpose:** **the Eye is the jailer.** The Ithrune are one shared mind, and you can't kill a thought, so the Watch built a psychic jammer that fills every mind in range with its own signal so nobody can hear the Lantern. It also watches the Lantern and stops anyone landing.`,
+    `**Canon, faith is the firewall:** a praying mind is tuned to the Eye and deaf to the Lantern. The Eye learned that worship is its most efficient jammer, so it led Corinthia to the Throne (−730) and pays for prayer with miracles. That's why divine magic is strongest in Corinthian space, and why prayer fails in the [[null-corridor]], where the two signals cancel ([[corridor-seam]]).`,
+    `**Canon, why no conscious observer:** a psychic race can't open its own prison from inside. An aware mind standing on the Lantern becomes their door. The CY 140 claims, the [[ash-war-steered|steered Ash War]], the Treaty's no-landing clause and the [[lost-barge]] were all the Eye stopping that one thing.`],
   secrets: [`From outside it looks like a crime: the Watch built the Eye to exterminate a people, the Eye has killed thousands to keep the Lantern shut, and Corinthia worships it. That reading is the one the evidence supports. The fuller truth (a jailer, and the prisoners were worse) is GM-only.`],
   hooks: [
     `An Open Eye monk's heretical notes: the Throne's "hymns" are carrier frequencies, and one band has always pointed at the Lantern.`,
