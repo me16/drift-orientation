@@ -73,15 +73,14 @@ def s2(n):
     r, R = hero_r('rusty'); v, O = hero_v('van'); r.clip('105_33', 1950, n+2, 0, (-.4, 2.6, 0), 0, 1.1); v.clip('104_19', 300, n+16, -14, (.75, 3.9, 0), 0, .85); relax(r, r.F); relax(v, v.F); coat(O, v.r)
     ds = P_(r, 24, 'spine_03', (0, -.3, .1))
     for f in r.F:
-        r.look(f, (0, -8, 1.4), .85*(1-ease(f, 21, 26)*(1-ease(f, 32, 36)))); k = ease(f, 21, 26)*(1-ease(f, 32, 36))
-        for b, d in (('neck_01', 9), ('head', 20)): r.turn(f, b, (1, 0, 0), d*k*.5)
+        k = ease(f, 21, 26)*(1-ease(f, 32, 36)); r.look(f, V((0, -8, 1.4)).lerp(P_(r, f, 'spine_03')+V((-.05, -1.1, .02)), k), .85)
     r.key(); v.key(); org = V((-3.5, -13, 6.5)); hd = [P_(r, max(0, min(f, n)), 'head') for f in range(n+3)]
     def laser(f):
         if f < 9: return
-        S = bpy.context.scene; dg = bpy.context.evaluated_depsgraph_get(); k = ease(f, 9, 21); c = P_(r, f, 'spine_03'); t = c+V((-.23*(1-k)+.02*math.sin(f*.7), 0, .19*(1-k)+.02+.03*math.sin(f*.45))); d = (t-org).normalized(); ok, p, nn, *_ = S.ray_cast(dg, org+d*10, d)
+        S = bpy.context.scene; dg = bpy.context.evaluated_depsgraph_get(); k = ease(f, 9, 21); c = P_(r, f, 'spine_03'); t = c+V((-.23*(1-k)+.02*math.sin(f*.7), 0, .19*(1-k)+.085+.012*math.sin(f*.45))); d = (t-org).normalized(); ok, p, nn, *_ = S.ray_cast(dg, org+d*10, d)
         if ok: F.ball(p+nn*.003, .0085, 'dot'); F.tube([org, p], [.004, .0016], 'beam', 5); F.light(p+nn*.05, '#ff2010', .55, .02)
     F.add(laser); lamp('key', 'AREA', (-1.9, .2, 2.1), (-.4, 2, 1.2), srgb('#ffc99a'), 34, .8); lamp('eye', 'AREA', (.9, .1, 1.1), (-.4, 2, 1.2), srgb('#7fdfe0'), 7, .6)
-    camera(n, lambda f: (hd[f]+V((.34, -1.42, .1)), hd[f]+V((.02, 0, .045-.04*ease(f, 8, 20))), 54, 2., (hd[f]+V((0, -.1, 0))-hd[f]-V((.34, -1.42, .1))).length+.0), hh=1.6)
+    camera(n, lambda f: (hd[f]+V((.34, -1.42, .1)), hd[f]+V((.02, 0, .045-.1*ease(f, 7, 18))), 46, 2., (hd[f]+V((0, -.1, 0))-hd[f]-V((.34, -1.42, .1))).length+.0), hh=1.6)
 @shotdef
 def s3(n):
     g, G, w = goons('g1'); g.clip('139_09', 440, n+2, 0, (-.75, -12.35, 0), PI, .4); m = {}; SH_ = (9, 12, 15, 19, 22)
