@@ -35,7 +35,7 @@ G = dict(shot=.8, hit=.6, glass=.8, boom=.6, zap=.7, eldritch=.75, charge=.8, sh
 def add(x, f, g, pan=0.):
     i = int((f-1)/D['fps']*SR); mix[i:i+len(x), 0] += x*g*np.sqrt((1-pan)/2)*1.4; mix[i:i+len(x), 1] += x*g*np.sqrt((1+pan)/2)*1.4
 for f, k in D['events']: add(globals()[k](), f, G[k], rng.uniform(-.5, .5) if k in ('shot', 'hit') else 0)
-for a, b, st, k, p in ((3, 109, 10, .34, -.2), (6, 109, 13, .15, .2), (387, 424, 10, .34, -.1), (389, 468, 13, .15, .1)):      # footsteps
+for a, b, st, k, p in D['steps']:      # footsteps
     for f in range(a, b, st): add(step(k), f, 1.3, p)
 wet = np.zeros_like(mix)                                             # a big steel canyon
 for ch in (0, 1):
