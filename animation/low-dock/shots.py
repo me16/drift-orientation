@@ -217,6 +217,10 @@ def s9(n):
     for i in range(6): F.sparks(V((.7+(-1.2 if i % 2 else 1.2), -13.6+i*.9, .06)), (-1 if i % 2 else 1, .5, .5), fl, 26, 6, life=13, e=200)
     du = Cloud('dust', V((.7, -10.6, 0)), fl, 6., 6.6, False, .36, .42); du.dens = 1.7; UPD.append(du); debris(V((.9, -10.4, .2)), fl, 1.9, 5, 60); snd(1, 'zap'); snd(4, 'zap'); snd(f0, 'clank'); snd(fl, 'slam')
     UPD.append(lambda f: [o.__setattr__('hide_render', True) for o in crushed] if f > fl+1 else None); crushed = [o for o in bpy.data.objects if o.name.split('.')[0] in ('wooden_military_crate',) and -2 < o.location.x < 2.4 and -14.5 < o.location.y < -8.2]
+    for o in bpy.data.objects:      # the lane lamp hangs in the container's path: move it over the left wall side
+        t_ = o.matrix_world.translation
+        if (o.name.startswith('hanging_industrial_lamp') and abs(t_.y+12.6) < .3) or o.name.startswith('sodium -12.6'): o.location.x -= 3.3
+        elif o.name.startswith('bulb') and o.type == 'MESH' and abs(o.data.vertices[0].co.y+12.6) < .5: o.location.x -= 3.3
     lamp('top', 'SPOT', (.7, -5.5, 9.), (.9, -11, 2), srgb('#bcd8ff'), 6500, .4, 64); lamp('front', 'AREA', (-2.6, -4.6, 3.6), (.8, -10.5, 1.8), srgb('#ffc288'), 520, 1.4)
     camera(n, lambda f: ((-.25, 2.9-.9*f/n+.2*ease(f, fl, fl+8), .72), (.62, -11, 5.1-3.3*ease(f, f0+3, fl-1)), 28, 4., 5.5+5*ease(f, 8, 16)), [(fl, .05), (1, .008)], 1.6)
 @shotdef
@@ -226,7 +230,7 @@ def s10(n):
     for f in v.F: v.look(f, (.5, -8, 1.4), .7)
     r.key(); v.key(); ad = bpy.data.objects['ad']; UPD.append(lambda f: ad.data.materials.__setitem__(0, bpy.data.materials['ad holed 31' if f < 54 else 'ad holed 32'])); snd(54, 'ding'); snd(12, 'fizz'); snd(33, 'fizz')
     for q in (12, 33, 62): F.sparks(V((3.88, -3.9, 3.2)), (-1, .1, -.4), q, 26, 2.6, life=16, e=24)
-    dr_ = Cloud('drift', V((1., -8.6, 0)), -40, 9., 3.2, False, .3, .5); dr_.dens = .5; UPD.append(dr_); lamp('key', 'AREA', (-1.2, -2.8, 2.6), (1.4, -1.6, 1.1), srgb('#ffb880'), 150, 1.)
+    dr_ = Cloud('drift', V((1., -8.6, 0)), -40, 9., 3.2, False, .3, .5); dr_.dens = .5; UPD.append(dr_); lamp('key', 'AREA', (-1.2, -2.8, 2.6), (1.4, -1.6, 1.1), srgb('#ffb880'), 150, 1.).visible_glossy = False  # else it mirrors in the billboard
     camera(n, lambda f: ((-3.1+.25*f/n, -1.75-.3*f/n, 1.3), (3.9, -2.0-.15*f/n, 1.86), 27, 2.6, 4.3+2.7*ease(f, 36, 50)))
 def bakecloth(S, n, out, k):
     """run the cloth once, store it as a PC2 point cache, play that back through a Mesh Cache modifier"""
