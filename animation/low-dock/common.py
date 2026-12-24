@@ -3,7 +3,7 @@ import bpy, math, os, sys, random
 from mathutils import Vector as V, Matrix as M, Quaternion as Q, Euler
 import addon_utils
 HERE = os.path.dirname(os.path.abspath(__file__)); SP = os.environ.get('LOWDOCK_WORK', HERE+'/work'); DL = SP+'/dl'; MH = DL+'/mh'; TX = DL+'/t'; MD = DL+'/m'
-os.makedirs(SP+'/build', exist_ok=True)
+os.makedirs(SP+'/build/tx', exist_ok=True)
 def reset():
     bpy.ops.wm.read_factory_settings(use_empty=True)
     addon_utils.enable('cycles', default_set=True)
@@ -49,6 +49,7 @@ def mat(name):
     return m
 def texset(n):
     d = f'{TX}/{n}'; f = {x.split('.')[0]: f'{d}/{x}' for x in os.listdir(d)}
+    if 'diffuse' not in f: f['diffuse'] = next(v for k, v in f.items() if 'diff' in k or 'col' in k)
     return f
 def pbr(name, tex, scale=1., tint=None, tintf=1., rough=(0., 1.), metal=None, bump=1., coords='UV', extra=None, sat=1., val=1., wet=0.):
     """Scanned texture set -> principled material. coords: UV, Object (box mapped) or Generated."""

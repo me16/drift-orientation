@@ -4,6 +4,8 @@ import numpy as np
 from mathutils import noise as mn
 def rnd(*k): return np.random.default_rng(abs(hash(tuple(int(round(x*100)) if isinstance(x, float) else x for x in k))) % (2**32))
 class FX:
+    ls = 1.  # scale on violet spell light
+    k = 1.   # muzzle flash size
     flk = 1.  # how hard muzzle flashes and bolts light the set (turn down where they would strobe)
     def __init__(s):
         s.items = []; s.mats = {}; s.names = []; s.o = bpy.data.objects.new('fx', bpy.data.meshes.new('fx')); bpy.context.scene.collection.objects.link(s.o)
@@ -20,7 +22,7 @@ class FX:
             for j in range(seg): a = n0+i*seg; s.f.append((a+j, a+(j+1) % seg, a+seg+(j+1) % seg, a+seg+j)); s.m.append(ki)
         s.f.append(tuple(range(n0, n0+seg))); s.m.append(ki); s.f.append(tuple(range(len(s.v)-seg, len(s.v)))); s.m.append(ki)
     def ball(s, p, r, k): s.tube([V(p)+V((0, 0, r*math.sin(a))) for a in np.linspace(-1.5, 1.5, 9)], [r*math.cos(a) for a in np.linspace(-1.5, 1.5, 9)], k, 14)
-    def light(s, p, col, e, soft=.12): s.l.append((V(p), srgb(col), e, soft))
+    def light(s, p, col, e, soft=.12): e = e*(s.ls if col in ('#8a48ff', '#9a50ff', '#a060ff') else 1); s.l.append((V(p), srgb(col), e, soft))
     def draw(s, f):
         s.v, s.f, s.m, s.l = [], [], [], []
         for it in s.items: it(f)
@@ -57,7 +59,7 @@ class FX:
         if hit: s.sparks(b, n or -d, fh)
         return fh
     def flash(s, a, d, k, f):
-        g = rnd(f, 77, float(a[1])); a = V(a); d = V(d); u = d.cross(V((0, 0, 1))).normalized(); w = u.cross(d); s.tube([a, a+d*.1*k, a+d*.34*k], [.018*k, .042*k, .002], 'core', 9)
+        k = k*s.k; g = rnd(f, 77, float(a[1])); a = V(a); d = V(d); u = d.cross(V((0, 0, 1))).normalized(); w = u.cross(d); s.tube([a, a+d*.1*k, a+d*.34*k], [.018*k, .042*k, .002], 'core', 9)
         for i in range(5): an = i*1.2566+g.uniform(-.2, .2); s.tube([a+d*.02, a+d*.07*k+(u*math.cos(an)+w*math.sin(an))*g.uniform(.08, .17)*k], [.016*k, .001], 'bolt', 6)
         s.light(a+d*.12, '#ff6a30', 95*k*s.flk)
     def arc(s, a, b, f, r=.016, k=.13, seed=0, n=6, br=4, bright=1.):

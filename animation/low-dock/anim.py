@@ -13,7 +13,7 @@ class Ch:
         s.r = rig; s.b = {b.name: b for b in rig.data.bones}; s.order = [b.name for b in rig.data.bones]; s.W = rig.matrix_world.copy()
         s.rest = {n: b.matrix_local.to_3x3() for n, b in s.b.items()}; s.hd = {n: b.head_local.copy() for n, b in s.b.items()}; s.len = {n: b.length for n, b in s.b.items()}
         s.rel = {n: (b.parent.matrix_local.inverted() @ b.head_local if b.parent else b.head_local.copy()) for n, b in s.b.items()}
-        s.leg = (s.hd['calf_l']-s.hd['thigh_l']).length+(s.hd['foot_l']-s.hd['calf_l']).length; s.ank = s.hd['foot_l'].z; s.F = {}; s.q = {}
+        s.leg = (s.hd['calf_l']-s.hd['thigh_l']).length+(s.hd['foot_l']-s.hd['calf_l']).length; s.ank = s.hd['foot_l'].z-(.119 if s.hd['foot_l'].z > .15 else 0); s.F = {}; s.q = {}
         for b in rig.pose.bones: b.rotation_mode = 'QUATERNION'
     def child(s, n): return {'upperarm': 'lowerarm', 'lowerarm': 'hand', 'thigh': 'calf', 'calf': 'foot'}[n[:-2]]+n[-2:]
     def clip(s, name, a, frames, t0, pos=(0, 0, 0), yaw=0., speed=1., inplace=False, face=None, hold=True):
