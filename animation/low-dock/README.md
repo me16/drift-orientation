@@ -3,6 +3,7 @@
 A 20-second Blender film in a stylized-realism look: Rusty Scrap and V'an Ski-born walk into an ambush in Low Dock, Free Harbor Tamsin. It's player-safe. The ambushers are deliberately unmarked, and nothing here comes from the GM's secrets. How the characters look is a *suggestion*, not canon.
 
 - `low-dock-gunfight.mp4`: the finished film, 2.39:1 with sound (rendered at 1120×468 and upscaled to 1920×802).
+  It has rapid flashes and strobing gunfire.
 - `chars.py`: Rusty, V'an and the ambusher: anatomy from MakeHuman (MPFB), strand hair, scanned materials, modelled gear.
 - `lowdock.py`: the set. `gear.py`: the hard-surface and hair builders. `common.py`: materials, lights, render settings.
 - `mocap.py`, `anim.py`: motion capture retargeted to the characters, with aiming, IK and finger poses on top.
