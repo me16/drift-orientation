@@ -1,32 +1,47 @@
 # Low Dock gunfight
 
-A 20-second Blender film in a stylized-realism look: Rusty Scrap and V'an Ski-born walk into an ambush in Low Dock, Free Harbor Tamsin. It's player-safe. The ambushers are deliberately unmarked, and nothing here comes from the GM's secrets. How the characters look is a *suggestion*, not canon.
+A 37.5-second trailer, made in Blender: Rusty Scrap and V'an Ski-born walk into an ambush in Low Dock, Free Harbor Tamsin. Neon, rain, slow motion and a synth score. It's player-safe. The ambushers are deliberately unmarked, and nothing here comes from the GM's secrets. How the characters look is a *suggestion*, not canon.
 
-- `low-dock-gunfight.mp4`: the finished film, 2.39:1 with sound (rendered at 1120×468 and upscaled to 1920×802).
-  It has rapid flashes and strobing gunfire.
-- `chars.py`: Rusty, V'an and the ambusher: anatomy from MakeHuman (MPFB), strand hair, scanned materials, modelled gear.
-- `lowdock.py`: the set. `gear.py`: the hard-surface and hair builders. `common.py`: materials, lights, render settings.
-- `mocap.py`, `anim.py`: motion capture retargeted to the characters, with aiming, IK and finger poses on top.
-- `fx.py`: bolts, lightning, V'an's sigil, the hex shield, fire and dust.
-- `shots.py`: the ten shots (staging, cameras, lighting, sound cues). Lengths are in `LEN`.
-- `sound.py`: synthesizes the soundtrack from `events.json`, which `events.py` merges from the shots.
-- `fetch_assets.py`: downloads the scans, clothes and motion capture (about 1 GB) into `work/`, which is not committed.
+`low-dock-gunfight.mp4` is the finished film: 1920×804, 24 fps, with sound. **It has flashing gunfire and brief glitch effects.**
 
-To rebuild (Python 3.13; on Linux also `apt-get install libegl1 libegl-mesa0`):
+## Files
 
-    pip install bpy==5.3.* numpy scipy pillow
+| File | What it does |
+| --- | --- |
+| `fetch_assets.py` | downloads the scans, clothes and motion capture (about 2 GB) into `work/`, which is not committed |
+| `common.py` | materials, lights, render settings |
+| `art.py` | neon lettering, posters, decals and window textures, all original |
+| `gear.py`, `plates.py` | builders for hard-surface gear, armor plates and hair |
+| `chars.py` | Rusty, V'an, the ambusher and the passers-by: MakeHuman bodies, strand hair, scanned materials, modelled gear |
+| `lowdock.py`, `city.py` | the alley's parts, and the full neon canyon built from them |
+| `mocap.py`, `anim.py` | motion capture retargeted to the characters, with aiming, IK and finger poses on top |
+| `fx.py` | bolts, lightning, V'an's sigil, the hex shield, fire, sparks, splashes |
+| `shots.py` | the fight's choreography, which some of the trailer's shots reuse |
+| `trailer.py` | the fourteen shots, c1 to c14: staging, cameras, lighting, coat simulation, sound cues. Lengths are in `CUT` |
+| `grade.py`, `finish.py` | fog, rain, bloom, lens effects and color, then the edit, titles and cards (`EDIT` is the cut) |
+| `score.py` | synthesizes the score and sound effects from the cut and the shots' cues |
+
+## Rebuild
+
+Python 3.13. On Linux also `apt-get install ffmpeg libegl1 libegl-mesa0 fonts-jetbrains-mono fonts-inter fonts-liberation fonts-crosextra-caladea`.
+
+    pip install "bpy==5.3.*" numpy scipy pillow opencv-python-headless OpenEXR
     python fetch_assets.py
-    python chars.py rusty; python chars.py van; python chars.py goon
-    python lowdock.py
-    python shots.py s1,s2,s3,s4,s5,s6,s7,s8,s9,s10 --out frames
-    python events.py frames; python sound.py sound.wav
-    bash post.sh frames sound.wav low-dock-gunfight.mp4
+    python art.py
+    python city.py
+    for c in rusty van goon civ; do python chars.py $c; done
+    ./render.sh c1 c2 c3 c4 c5 c6 c7 c8 c9 c10 c11 c12 c13 c14
+    python finish.py out --ex frames
+    python score.py score.wav
+    ffmpeg -framerate 24 -i out/%04d.png -i score.wav -c:v libx264 -crf 17 -preset slow -pix_fmt yuv420p -c:a aac -b:a 256k -movflags +faststart low-dock-gunfight.mp4
 
-`shots.py` skips frames that exist, so it can be stopped and restarted. `python shots.py s6 --f 10,40 --w 560 --spp 6 --out test` is a quick preview. It takes about 3.7 GB of memory per process. For a sharper film, raise `--w` to 1920 and `--spp` to 64 on a faster machine.
+`trailer.py` skips frames that exist, so the render can be stopped and restarted. It needs 5 to 8 GB of memory per process, and takes about 80 seconds a frame on two CPU threads (684 frames). For a quick look: `python trailer.py c5 --f 10,30 --w 640 --spp 4 --out test`. For a cleaner picture on a faster machine, raise `--w` to 1920 and `--spp` to 64 in `render.sh`.
+
+The beat is 120 bpm, so a beat is 12 frames; keep shot lengths in multiples of 12.
 
 ## Credits
 
 - Models and textures: [Poly Haven](https://polyhaven.com) (CC0).
 - Bodies, skins and base clothing: [MakeHuman](http://www.makehumancommunity.org) and its community (Cortu, Donitz, MatCreator, MRT, Mindfront), CC0.
 - Motion: the data used in this project was obtained from mocap.cs.cmu.edu. The database was created with funding from NSF EIA-0196217.
-- Lettering: Michroma (SIL Open Font License).
+- Lettering: Michroma, JetBrains Mono and Inter (SIL Open Font License), Liberation, Caladea.
