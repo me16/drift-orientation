@@ -33,11 +33,14 @@ Python 3.13. On Linux also `apt-get install ffmpeg libegl1 libegl-mesa0 fonts-je
     ./render.sh c1 c2 c3 c4 c5 c6 c7 c8 c9 c10 c11 c12 c13 c14
     python finish.py out --ex frames
     python score.py score.wav
-    ffmpeg -framerate 24 -i out/%04d.png -i score.wav -c:v libx264 -crf 17 -preset slow -pix_fmt yuv420p -c:a aac -b:a 256k -movflags +faststart low-dock-gunfight.mp4
+    ffmpeg -framerate 24 -i out/%04d.png -i score.wav -c:v libx264 -crf 22.5 -preset slow -tune film -pix_fmt yuv420p \
+      -color_primaries bt709 -color_trc bt709 -colorspace bt709 -vf scale=out_color_matrix=bt709 \
+      -af "volume=-2.2dB,aresample=192000,alimiter=limit=0.80:attack=2:release=60:level=false,aresample=48000" \
+      -c:a aac -aac_coder fast -b:a 256k -movflags +faststart low-dock-gunfight.mp4
 
-`trailer.py` skips frames that exist, so the render can be stopped and restarted. It needs 5 to 8 GB of memory per process, and takes about 80 seconds a frame on two CPU threads (684 frames). For a quick look: `python trailer.py c5 --f 10,30 --w 640 --spp 4 --out test`. For a cleaner picture on a faster machine, raise `--w` to 1920 and `--spp` to 64 in `render.sh`.
+`trailer.py` skips frames that exist, so the render can be stopped and restarted. It needs 5 to 8 GB of memory per process, so run two at most on 16 GB, and takes about 80 seconds a frame on two CPU threads (684 frames). For a quick look: `python trailer.py c5 --f 10,30 --w 640 --spp 4 --out test`. For a cleaner picture on a faster machine, raise `--w` to 1920 and `--spp` to 64 in `render.sh`.
 
-The beat is 120 bpm, so a beat is 12 frames; keep shot lengths in multiples of 12.
+The beat is 120 bpm, so a beat is 12 frames; keep shot lengths in multiples of 12, and change them in `CUT` (`trailer.py`) and in both copies of `EDIT` (`finish.py` and `score.py`).
 
 ## Credits
 

@@ -72,10 +72,14 @@ def c1(n):      # the canyon
     cam3(n, lambda f: (V((-.9, 15.6, 9.6)).lerp(V((-.35, 12.2, 1.9)), smooth(f/n*.94+.03)), V((.2, -20, 7.4)).lerp(V((.25, -20, 6.6)), smooth(f/n)), 23+3*f/n, 8., 16.))
 @shot3
 def c2(n):      # a boot in a puddle
-    r, R = hero_r('rusty'); SP_ = .55; r.clip('105_33', 1840, 120, 0, (0, 0, 0), 0, SP_); z = [P_(r, f, 'ball_r').z for f in range(118)]; lo = min(z); hit0 = next(f for f in range(12, 118) if z[f] < lo+.02 and max(z[f-10:f]) > lo+.045); r.F.clear(); hit = 11
-    r.clip('105_33', 1840+round((hit0-hit)*5*SP_), n+2, 0, (0, 0, 0), 0, SP_); r.key(); p = P_(r, hit+2, 'ball_r'); print('FOOTFALL', hit0, [round(a, 3) for a in z[hit0-12:hit0+6]]); p.z = .004
-    drops(p+V((0, -.05, 0)), hit, 110, 2.1, 17, (0, -1, .2)); snd(hit, 'step'); neon(p+V((0, 0, .3)), CY, MG, 26, r=1.1, k=.25); crowd(n, [(-1.5, 5, 0, '91_10', 60, .6, CY), (1.4, 7, 0, '105_31', 60, .6, MG)])
-    cam3(n, lambda f: (p+V((.36-.05*f/n, -.98+.08*f/n, .07)), p+V((0, .1, .19)), 40, 5., p+V((0, -.05, .05))), shake=[(hit, .007)])
+    r, R = hero_r('rusty'); SP_ = .8; hit = 10; r.clip('105_33', 1966-int(hit*5*SP_), n+2, 0, (0, 0, 0), 0, SP_)     # mocap frame 1966: the heel plants
+    for f in r.F:
+        if f >= hit:
+            up = max(0, P_(r, f, 'ball_r').z-.09); r.turn(f, 'foot_r', (1, 0, 0), math.degrees(math.asin(min(.5, up/.145)))*ease(f, hit-1, hit+3))
+    for f in r.F: r.F[f]['root'] += V((0, 0, -.044))     # the thick sole stands on the ground
+    r.key(); p = P_(r, hit+3, 'ball_r'); print('BALL', [round(P_(r, f, 'ball_r').z, 3) for f in range(n+1)]); p.z = .004
+    drops(p+V((0, -.02, 0)), hit+1, 190, 2.7, 13, (0, -1, .25)); drops(p+V((0, .04, 0)), hit+2, 110, 1.7, 12, (.5, -.6, .3), 8); snd(hit+1, 'step'); neon(p+V((0, 0, .3)), CY, MG, 26, r=1.1, k=.25); crowd(n, [(-1.5, 5, 0, '91_10', 60, .6, CY), (1.4, 7, 0, '105_31', 60, .6, MG)])
+    cam3(n, lambda f: (p+V((.36-.05*f/n, -.98+.08*f/n, .07)), p+V((0, .1, .19)), 40, 5., p+V((0, -.05, .05))), shake=[(hit+1, .009)])
 def steady(c, k=.7):
     """take some of the sway out of a walk"""
     for f in c.F:
@@ -113,7 +117,9 @@ SN = V((-4.0, -12.8, 5.19))
 def c6(n):      # the mask on the catwalk
     g, G, w = goons('sn'); g.clip('139_09', 440, n+2, 0, tuple(SN), PI, .25); T = V((0, 0, 1.2)); m = {f: gunhold(g, f, w, T) for f in g.F}; g.key(); hp = P_(g, 8, 'head', (0, -.08, .06)); d = (T-hp).normalized()
     Z.F.add(lambda f: f > 3 and Z.F.tube([m[cl(f, n)] @ V((0, .03, .5)), T], [.0016, .0022], 'beam', 5)); s = V((-d.y, d.x, 0)).normalized(); neon(hp, RD, VI, 26, CY, .5, front=(.25, 1, 0), r=1.); lamp('neon', 'AREA', hp+V((.95, .8, .35)), hp, srgb(CY), 34, .5); lamp('neon', 'AREA', hp+V((.1, .9, -.5)), hp, srgb(RD), 7, .3); snd(4, 'laser')
-    cam3(n, lambda f: (hp+V((-.02-.05*f/n, .98-.10*f/n, .0)), hp+V((.07, 0, -.035)), 34, 2.8, hp+V((0, .06, 0))), hh=1.)
+    hz = {f: P_(g, f, 'head', (0, -.08, .06)) for f in g.F}; print('HEAD', [tuple(round(c, 2) for c in hz[f]-hp) for f in range(0, n, 5)])
+    def fol(f): L = [hz[cl(f+i, n)] for i in range(-5, 6)]; return hp+(sum(L, V((0, 0, 0)))/len(L)-hp)*.88
+    cam3(n, lambda f: (fol(f)+V((-.02-.05*f/n, .98-.10*f/n, .0)), fol(f)+V((.07, 0, -.045)), 34, 2.8, fol(f)+V((0, .06, 0))), hh=1.)
 @shot3
 def c7(n):      # first shot, slowed down
     Z.F.flk = .55; Z.F.k = .6; g, G, w = goons('g1'); g.clip('139_09', 440, n+2, 0, (-.75, -12.35, 0), PI, .25); Q = (3, 14); T = V((-.2, 1.2, 1.25)); m = {f: gunhold(g, f, w, T, max([math.exp(-(f-q)*.45) for q in Q if f >= q] or [0])) for f in g.F}; g.key(); hp = P_(g, 9, 'head', (0, -.08, .06)); mz = muz(m[9])
@@ -140,8 +146,8 @@ def c10(n):     # the casting
     cam3(n, lambda f: ((-1.25-.18*f/n, -3.25+.4*f/n, .82), c+V((-.26, 0, .16)), 24, 2.8, c), shake=[(q, .016) for q in (30, 40)], hh=1.6)
 @shot3
 def c11(n):     # off the catwalk
-    SH['s7'](n); relight(); neon(SN+V((0, 0, 1.2)), VI, RD, 90, CY, .3, front=(.6, 1, -.2), r=1.7); lamp('neon', 'AREA', SN+V((2.2, 1.9, 2.3)), SN+V((0, 0, 1.2)), srgb('#9fdcff'), 190, .9)
-    cam3(n, lambda f: (SN+V((1.35, 2.5-.1*f/n, 1.75)), SN+V((.12, -.25-.25*ease(f, 12, 24), 1.25-.5*ease(f, 12, 25))), 38, 2.8, SN+V((0, -.1, 1.3))), shake=[(12, .04)], hh=2.)
+    Z.F.off = O = V((.42, .1, 0)); SH['s7'](n); Z.F.soft = .002; relight(); B = SN+O; neon(B+V((0, 0, 1.2)), VI, RD, 90, CY, .3, front=(.6, 1, -.2), r=1.7); lamp('neon', 'AREA', B+V((2.2, 1.9, 2.3)), B+V((0, 0, 1.2)), srgb('#9fdcff'), 190, .9)
+    cam3(n, lambda f: (B+V((1.55, 2.5-.1*f/n, 1.05)), B+V((.18, -.2-.25*ease(f, 12, 24), 1.38-.5*ease(f, 12, 25))), 34, 2.8, B+V((0, -.1, 1.4))), shake=[(12, .04)], hh=2.)
 @shot3
 def c12(n):     # the charge
     SH['s8'](n); relight(); c = V((.85, .55, 1.4)); neon(c, MG, VI, 26, AM, .4, r=1.2)

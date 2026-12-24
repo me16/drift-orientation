@@ -43,7 +43,7 @@ def finish(rgb, dep, f=0, expo=1., fog=.012, fogc=(.010, .022, .050), airglow=.5
     bl = blur(hot, 3.2*u)*.36+blur(hot, 11*u)*.28+blur(hot, 38*u)*.22+blur(hot, 120*u)*.2; x = x+bl*bloom*2.4
     red = blur(np.maximum(x[..., :1]-.8, 0), 7*u); x[..., 0] += (red if red.ndim == 2 else red[..., 0])*.10
     if streak:
-        s = np.maximum(x-5., 0).max(-1); s = np.minimum(s, 30.); k = max(1, int(6*u)); sm = cv2.resize(s, (W//2, H), interpolation=cv2.INTER_AREA); st = cv2.GaussianBlur(sm, (0, 0), sigmaX=95*u, sigmaY=.9*u)*.65+cv2.GaussianBlur(sm, (0, 0), sigmaX=22*u, sigmaY=.8*u)*.35; st = cv2.resize(st, (W, H)); x = x+st[..., None]*np.array([.22, .5, 1.], np.float32)*streak*6
+        s = np.maximum(x-5., 0).max(-1); s = np.minimum(s, 30.); k = max(1, int(6*u)); sm = cv2.resize(s, (W//2, H), interpolation=cv2.INTER_AREA); st = cv2.GaussianBlur(sm, (0, 0), sigmaX=95*u, sigmaY=.9*u)*.65+cv2.GaussianBlur(sm, (0, 0), sigmaX=22*u, sigmaY=.8*u)*.35; st = cv2.resize(st, (W, H)); st = st/(1+cv2.GaussianBlur(st, (0, 0), 16*u)/1.1); x = x+st[..., None]*np.array([.22, .5, 1.], np.float32)*streak*6
     if ca:                                                                                     # lens: colour fringing toward the edges
         yy, xx = np.mgrid[0:H, 0:W].astype(np.float32); cx, cy = W/2, H/2
         for c, k in ((0, 1-ca), (2, 1+ca)): x[..., c] = cv2.remap(x[..., c], cx+(xx-cx)*k, cy+(yy-cy)*k, cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT)

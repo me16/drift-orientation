@@ -31,7 +31,7 @@ class FX:
         me.update(); s.l.sort(key=lambda a: -a[2])
         for i, o in enumerate(s.L):
             on = i < len(s.l); o.hide_render = not on; o.data.energy = s.l[i][2] if on else 0
-            if on: o.location = s.l[i][0]; o.data.color = s.l[i][1]; o.data.shadow_soft_size = s.l[i][3]
+            if on: o.location = s.l[i][0]; o.data.color = s.l[i][1]; o.data.shadow_soft_size = getattr(s, 'soft', s.l[i][3])
     # -- vocabulary
     def add(s, fn): s.items.append(fn)
     def sparks(s, p, n, f0, N=22, sp=5., k='spark', life=11, e=130, col='#ffa040', spread=1.):

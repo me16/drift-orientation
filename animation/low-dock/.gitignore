@@ -2,3 +2,4 @@ work/
 frames/
 __pycache__/
 *.wav
+out/
