@@ -174,7 +174,7 @@ def s6(n):
     camera(n, lambda f: ((-1.15-.12*f/n, -3.05+.25*f/n, 1.02), hp[max(0, min(f, n))].lerp(V((-2.1, -1., 1.35)), .35)+V((-.36, 0, .17)), 28, 2.2, hp[max(0, min(f, n))]), [(q, .012) for q in FR], 1.6)
 @shotdef
 def s7(n):
-    g, G, w = goons('sn'); f1 = 12; base = V((-4.0, -12.8, 5.19)); g.clip('90_18', 72, n+3-f1, f1, tuple(base), PI, 1.1); h = g.F[f1]
+    F.flk = .2; g, G, w = goons('sn'); f1 = 12; base = V((-4.0, -12.8, 5.19)); g.clip('90_18', 72, n+3-f1, f1, tuple(base), PI, 1.1); h = g.F[f1]
     for f in range(0, f1): g.F[f] = dict(R={k: x.copy() for k, x in h['R'].items()}, root=h['root'].copy(), W={})
     T = V((-2.1, -1, 1.2)); SS = (2, 5, 8); mm = {}
     for f in sorted(g.F):

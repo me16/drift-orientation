@@ -4,6 +4,7 @@ import numpy as np
 from mathutils import noise as mn
 def rnd(*k): return np.random.default_rng(abs(hash(tuple(int(round(x*100)) if isinstance(x, float) else x for x in k))) % (2**32))
 class FX:
+    flk = 1.  # how hard muzzle flashes and bolts light the set (turn down where they would strobe)
     def __init__(s):
         s.items = []; s.mats = {}; s.names = []; s.o = bpy.data.objects.new('fx', bpy.data.meshes.new('fx')); bpy.context.scene.collection.objects.link(s.o)
         for k, c, e in (('bolt', '#ff3a1e', 26), ('core', '#ffd8b8', 60), ('spark', '#ffb050', 30), ('arc', '#a8fff4', 55), ('arcg', '#20d8c4', 16), ('lil', '#9a4cff', 22), ('lilc', '#ecd8ff', 60), ('dot', '#ff1008', 40), ('beam', '#ff1a10', .8)): s.mats[k] = emit('fx '+k, srgb(c), e); s.names.append(k); s.o.data.materials.append(s.mats[k])
@@ -40,7 +41,7 @@ class FX:
             for i in range(N):
                 if t > lf[i]: continue
                 q = lambda tt: V(p)+V(D[i])*tt*(1-.012*tt*24/10)+V((0, 0, -4.9*tt*tt)); a, b = q((t+.6)/24), q(max(t-.35, 0)/24)
-                if a.z < .01: continue
+                if a.z < .01 or (bpy.context.scene.camera and (a-bpy.context.scene.camera.matrix_world.translation).length < .7): continue  # never right in the lens
                 w = .004*(1-t/lf[i])+.0012; s.tube([b, a.lerp(b, .3), a], [w*.2, w, w*.6], k, 5)
         s.add(d)
     def bolt(s, a, b, f0, sp=2.1, hit=True, n=None, L=.95):
@@ -51,14 +52,14 @@ class FX:
             if t < 0 or t*sp > D+L: return
             h = min(t*sp+.4, D); l = max(h-L, 0)
             if h-l < .03: return
-            p, q = a+d*h, a+d*l; s.tube([q, q.lerp(p, .5), q.lerp(p, .85), p], [.003, .018, .024, .006], 'bolt', 8); s.tube([q.lerp(p, .35), q.lerp(p, .75), p], [.002, .011, .004], 'core', 6); s.light(p, '#ff4422', 26)
+            p, q = a+d*h, a+d*l; s.tube([q, q.lerp(p, .5), q.lerp(p, .85), p], [.003, .018, .024, .006], 'bolt', 8); s.tube([q.lerp(p, .35), q.lerp(p, .75), p], [.002, .011, .004], 'core', 6); s.light(p, '#ff4422', 26*s.flk)
         s.add(dr)
         if hit: s.sparks(b, n or -d, fh)
         return fh
     def flash(s, a, d, k, f):
         g = rnd(f, 77, float(a[1])); a = V(a); d = V(d); u = d.cross(V((0, 0, 1))).normalized(); w = u.cross(d); s.tube([a, a+d*.1*k, a+d*.34*k], [.018*k, .042*k, .002], 'core', 9)
         for i in range(5): an = i*1.2566+g.uniform(-.2, .2); s.tube([a+d*.02, a+d*.07*k+(u*math.cos(an)+w*math.sin(an))*g.uniform(.08, .17)*k], [.016*k, .001], 'bolt', 6)
-        s.light(a+d*.12, '#ff6a30', 95*k)
+        s.light(a+d*.12, '#ff6a30', 95*k*s.flk)
     def arc(s, a, b, f, r=.016, k=.13, seed=0, n=6, br=4, bright=1.):
         g = rnd(f, seed, 5); P = [V(a), V(b)]; am = (V(b)-V(a)).length*k
         for _ in range(n):
